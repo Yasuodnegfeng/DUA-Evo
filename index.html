@@ -2464,16 +2464,72 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
   cursor: pointer;
   transition: all .2s var(--ease);
 }
-.proto-tab[aria-selected="true"][data-pmode="fast"] {
+.proto-tab[aria-selected="true"][data-pmode="l1"] {
+  background: linear-gradient(135deg, #2563EB, #4F46E5);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(37, 99, 235, .45);
+}
+.proto-tab[aria-selected="true"][data-pmode="l2"] {
   background: linear-gradient(135deg, #7C3AED, #4F46E5);
   color: #FFFFFF;
   box-shadow: 0 4px 12px -4px rgba(124, 58, 237, .45);
 }
-.proto-tab[aria-selected="true"][data-pmode="repair"] {
-  background: linear-gradient(135deg, #EA580C, #D97706);
+.proto-tab[aria-selected="true"][data-pmode="l3"] {
+  background: linear-gradient(135deg, #EA580C, #DC2626);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px -4px rgba(234, 88, 12, .42);
+  box-shadow: 0 4px 12px -4px rgba(220, 38, 38, .42);
 }
+.proto-tab {
+  position: relative;
+  overflow: hidden;
+}
+.proto-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2.5px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .75);
+  transform-origin: left center;
+  animation: protoTabProg 5.4s linear infinite;
+}
+.proto-shell.is-paused .proto-tab[aria-selected="true"]::after {
+  animation-play-state: paused;
+}
+@keyframes protoTabProg {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.proto-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  font: 500 13px/1.45 var(--sans);
+  color: var(--ink-2);
+  transition: border-color .25s ease, background .25s ease;
+}
+.proto-caption[data-layer="l1"] { background: #F4F7FF; border-color: #C7D2FE; }
+.proto-caption[data-layer="l2"] { background: #F6F3FF; border-color: #DDD6FE; }
+.proto-caption[data-layer="l3"] { background: #FFF7F4; border-color: #FECACA; }
+.proto-cap-pill {
+  font: 700 10.8px/1 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.proto-caption[data-layer="l1"] .proto-cap-pill { background: #E0E7FF; color: #3730A3; }
+.proto-caption[data-layer="l2"] .proto-cap-pill { background: #EDE9FE; color: #5B21B6; }
+.proto-caption[data-layer="l3"] .proto-cap-pill { background: #FEE2E2; color: #B91C1C; }
 .proto-auto {
   appearance: none;
   border: 1px solid var(--line);
@@ -2587,20 +2643,40 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: .45; transform: scale(.9); }
 }
+@keyframes pfVetoPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(220,38,38,0)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 7px rgba(234,88,12,.45)); }
+}
+@keyframes pfTrustRing {
+  0%, 100% { transform: scale(.90); opacity: .55; }
+  50% { transform: scale(1.12); opacity: .95; }
+}
+@keyframes pfIsolatePulse {
+  0%, 100% { opacity: .68; }
+  50% { opacity: 1; }
+}
+@keyframes pfSoftFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
 .pf-grasp-lift   { animation: pfGraspLift 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
 .pf-grasp-shadow { transform-box: fill-box; transform-origin: center; animation: pfGraspShadow 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
-.pf-thumb-fast   { transform-box: view-box; transform-origin: 284px 102px; animation: pfThumbFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
-.pf-fingers-fast { transform-box: view-box; transform-origin: 332px 102px; animation: pfFingersFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
+.pf-thumb-fast   { transform-box: view-box; transform-origin: 424px 110px; animation: pfThumbFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
+.pf-fingers-fast { transform-box: view-box; transform-origin: 472px 110px; animation: pfFingersFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
 .pf-lift-cue     { animation: pfLiftCue 3.0s ease-in-out infinite; }
 .pf-hand-repair  { animation: pfHandRepair 2.8s ease-in-out infinite; }
-.pf-can-slip     { transform-box: view-box; transform-origin: 308px 169px; animation: pfCanSlip 2.8s ease-in-out infinite; }
-.pf-thumb-slip   { transform-box: view-box; transform-origin: 284px 102px; animation: pfThumbSlip 2.8s ease-in-out infinite; }
-.pf-fingers-rep  { transform-box: view-box; transform-origin: 332px 102px; animation: pfFingersFast 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
+.pf-can-slip     { transform-box: view-box; transform-origin: 448px 176px; animation: pfCanSlip 2.8s ease-in-out infinite; }
+.pf-thumb-slip   { transform-box: view-box; transform-origin: 424px 110px; animation: pfThumbSlip 2.8s ease-in-out infinite; }
+.pf-fingers-rep  { transform-box: view-box; transform-origin: 472px 110px; animation: pfFingersFast 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
 .pf-pulse-ring   { transform-box: fill-box; transform-origin: center; animation: pfPulseRing 1.5s ease-out infinite; }
 .pf-pulse-warn   { transform-box: fill-box; transform-origin: center; animation: pfPulseRing .95s ease-out infinite; }
 .pf-alert-blink  { transform-box: fill-box; transform-origin: center; animation: pfAlertBlink .85s ease-in-out infinite; }
+.pf-veto-win     { transform-box: fill-box; transform-origin: center; animation: pfVetoPulse 1.55s ease-in-out infinite; }
+.pf-trust-ring   { transform-box: fill-box; transform-origin: center; animation: pfTrustRing 2.1s ease-in-out infinite; }
+.pf-iso-pulse    { animation: pfIsolatePulse 1.8s ease-in-out infinite; }
+.pf-soft-float   { animation: pfSoftFloat 2.4s ease-in-out infinite; }
 
-/* Ultra-clean minimalist 3-stat footer strip (replaces cluttered 6-bar boxes) */
+/* Ultra-clean minimalist 3-stat footer strip synced 1-to-1 with L1 / L2 / L3 */
 .proto-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2616,9 +2692,17 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
   border-radius: 12px;
   background: var(--mist);
   border: 1px solid var(--line);
+  transition: border-color .24s ease, background .24s ease, transform .24s var(--ease), box-shadow .24s ease;
+  cursor: pointer;
 }
+.ps-item:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.ps-item.is-lit[data-pstat="l1"] { background: #F4F7FF; border-color: #818CF8; box-shadow: 0 8px 20px -16px rgba(79,70,229,.55); }
+.ps-item.is-lit[data-pstat="l2"] { background: #F5F3FF; border-color: #8B5CF6; box-shadow: 0 8px 20px -16px rgba(124,58,237,.55); }
+.ps-item.is-lit[data-pstat="l3"] { background: #FFF7F4; border-color: #FB923C; box-shadow: 0 8px 20px -16px rgba(234,88,12,.50); }
+.ps-item.is-lit[data-pstat="l1"] strong { color: #3730A3; }
+.ps-item.is-lit[data-pstat="l3"] strong { color: #C2410C; }
 .ps-item strong {
-  font: 700 18px/1 var(--display);
+  font: 700 17.5px/1 var(--display);
   letter-spacing: -.02em;
   color: var(--teal-deep);
   white-space: nowrap;
@@ -3029,7 +3113,7 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
       <div class="overview-split">
         <figure class="fig-card">
           <div class="fig-frame">
-            <img src="assets/figures/fig1.png" alt="Figure 1: DUA-Evo overview and headline Bench2Dex + real-world results" loading="eager">
+            <img src="assets/figures/fig1.png?v=20261230f2" alt="Figure 1: DUA-Evo overview and headline Bench2Dex + real-world results" loading="eager">
           </div>
           <figcaption class="fig-cap" id="fig1-cap">
             <b>Figure 1.</b> DUA-Evo leads Bench2Dex (<b>74.69%</b>) and physical bimanual tasks (<b>79.0%</b>).
@@ -3086,10 +3170,10 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
       <!-- Figure 2 FIRST: Complete Architecture Blueprint -->
       <figure class="fig-card" style="margin-bottom:24px">
         <div class="fig-frame">
-          <img src="assets/figures/fig2.png" alt="Figure 2: Framework overview of DUA-Evo" loading="lazy">
+          <img src="assets/figures/fig2.png?v=20261230f2" alt="Figure 2: Framework overview of DUA-Evo" loading="lazy">
         </div>
         <figcaption class="fig-cap" id="fig2-cap">
-          <b>Figure 2.</b> (a) Online 1 + 4 tactile coordination; (b) offline single-demo CTDE skill evolution.
+          <b>Figure 2.</b> (a) Online Thumb/4-Finger split and three-layer bilateral communication (L1–L3); (b) offline role-attributed skill evolution.
         </figcaption>
       </figure>
 
@@ -3206,37 +3290,43 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
         </div>
       </div>
 
-      <!-- Animated Interactive Pre-Lift Protocol & Fast-Path Routing -->
+      <!-- Animated Interactive Three-Layer Bilateral Communication Protocol (L1 -> L2 <-> L3) -->
       <div class="proto-shell" id="protocol-card">
         <div class="proto-top">
           <div class="proto-title">
-            <b id="proto-title">Pre-Lift Tactile Gate · Fast Path vs. Targeted Repair</b>
+            <b id="proto-title">Three-Layer Bilateral Communication Protocol · What, When &amp; How</b>
           </div>
           <div class="proto-ctrls">
-            <div class="proto-tabs" role="tablist" aria-label="Select pre-lift gate branch">
-              <button type="button" class="proto-tab" role="tab" aria-selected="true" data-pmode="fast" id="ptab-fast">Fast Path (85.4%)</button>
-              <button type="button" class="proto-tab" role="tab" aria-selected="false" data-pmode="repair" id="ptab-repair">Targeted Repair (14.6%)</button>
+            <div class="proto-tabs" role="tablist" aria-label="Select communication protocol layer">
+              <button type="button" class="proto-tab" role="tab" aria-selected="true" data-pmode="l1" id="ptab-l1">L1 · Sensory Bottleneck</button>
+              <button type="button" class="proto-tab" role="tab" aria-selected="false" data-pmode="l2" id="ptab-l2">L2 · Fast Path (85.4%)</button>
+              <button type="button" class="proto-tab" role="tab" aria-selected="false" data-pmode="l3" id="ptab-l3">L3 · Veto &amp; Repair (14.6%)</button>
             </div>
             <button type="button" class="proto-auto" id="proto-auto">Pause</button>
           </div>
         </div>
 
+        <div class="proto-caption" id="proto-caption" data-layer="l1">
+          <span id="proto-cap-txt"><b>Information Layer (What):</b> Tactile, joint &amp; masked-visual streams stay strictly role-private; agents exchange only compact semantic proposals.</span>
+          <span class="proto-cap-pill" id="proto-cap-pill">L1 · Raw State Isolated</span>
+        </div>
+
         <div class="proto-stage">
-          <svg id="proto-svg" viewBox="0 0 920 272" role="img" aria-label="Animated Pre-Lift Tactile Verification Protocol routing diagram"></svg>
+          <svg id="proto-svg" viewBox="0 0 960 318" role="img" aria-label="Animated Three-Layer Bilateral Communication Protocol diagram (L1 Sensory Bottleneck, L2 Event-Triggered Gate, L3 Safety-Ordered Consensus and Asymmetric Synthesis)"></svg>
         </div>
 
         <div class="proto-stats">
-          <div class="ps-item">
-            <strong>1.74 s</strong>
-            <span id="pm1-k">Pre-lift check (vs. 15.88 s Always-On)</span>
+          <div class="ps-item is-lit" data-pstat="l1" role="button" tabindex="0">
+            <strong>220.6k</strong>
+            <span id="pm1-k">L1: −55.5% tokens · raw touch/joints private</span>
           </div>
-          <div class="ps-item">
-            <strong>0% vs. 26.7%</strong>
-            <span id="pm2-k">False intervention on clean grasps</span>
+          <div class="ps-item" data-pstat="l2" role="button" tabindex="0">
+            <strong>85.4% · 1.74 s</strong>
+            <span id="pm2-k">L2: Zero-LLM Fast Path (0% vs. 26.7% over-interv.)</span>
           </div>
-          <div class="ps-item">
+          <div class="ps-item" data-pstat="l3" role="button" tabindex="0">
             <strong>67.4%</strong>
-            <span id="pm3-k">Anomalies repositioned &amp; recovered</span>
+            <span id="pm3-k">L3: Anomalies repaired via veto &amp; asym. synthesis</span>
           </div>
         </div>
       </div>
@@ -3613,7 +3703,7 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="js/i18n-v25.js?v=20261230h"></script>
-<script src="js/main-v25.js?v=20261230h"></script>
+<script src="js/i18n-v25.js?v=20261230l3"></script>
+<script src="js/main-v25.js?v=20261230l3"></script>
 </body>
 </html>
