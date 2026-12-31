@@ -2288,7 +2288,7 @@
      ======================================================================== */
   /* ------------------------------------------------------------------------
      ANIMATED INTERACTIVE THREE-LAYER BILATERAL COMMUNICATION PROTOCOL
-     L1 (Role-Private Sensory Bottleneck) -> L2 (Zero-LLM Fast Path) <-> L3 (Veto & Asym. Repair)
+     Full-Width Spacious 3-Scene Studio (L1 -> L2 <-> L3) · 60fps Animated
      ------------------------------------------------------------------------ */
   function setupProtocolFlow() {
     const shell = document.getElementById("protocol-card");
@@ -2296,9 +2296,8 @@
     const tabs = Array.from(document.querySelectorAll("[data-pmode]"));
     const stats = Array.from(document.querySelectorAll("[data-pstat]"));
     const autoBtn = document.getElementById("proto-auto");
-    const capWrap = document.getElementById("proto-caption");
-    const capTxt = document.getElementById("proto-cap-txt");
-    const capPill = document.getElementById("proto-cap-pill");
+    const conn12 = document.getElementById("pconn-12");
+    const conn23 = document.getElementById("pconn-23");
     if (!svg || !tabs.length) return;
 
     const ORDER = ["l1", "l2", "l3"];
@@ -2322,480 +2321,644 @@
       tabs.forEach((b) => b.setAttribute("aria-selected", String(b.getAttribute("data-pmode") === mode)));
       stats.forEach((s) => s.classList.toggle("is-lit", s.getAttribute("data-pstat") === mode));
       if (shell) shell.classList.toggle("is-paused", !playing);
+      if (conn12) conn12.className = "proto-flow-conn" + (isL1 || isL2 ? " lit" : "");
+      if (conn23) conn23.className = "proto-flow-conn" + (isL3 ? " lit-am" : "");
       if (autoBtn) autoBtn.textContent = playing ? (zh ? "暂停轮播" : "Pause") : (zh ? "自动演示" : "Play");
 
-      // Bilingual dynamic caption banner
-      const CAPS = zh
-        ? {
-            l1: {
-              html: "<b>L1 信息层（传什么）：</b>触觉（12/3 通道）、关节（16/5 DoF）与掩码视觉严格保留在角色本地，跨角色仅交换压缩语义包与反提议。",
-              pill: "L1 · 原始状态严格隔离"
-            },
-            l2: {
-              html: "<b>L2 门控层（何时通）：</b>提拉前 7 类确定性触觉规则零大模型瞬时核验——85.4% 稳固抓取直走快速通道，彻底消除 26.7% 误干预。",
-              pill: "L2 · 85.4% 零大模型直通"
-            },
-            l3: {
-              html: "<b>L3 决策层（如何解）：</b>仅对 14.6% 真实异常唤醒双边协商：严格安全序一票否决（Abort ≻ Repos. ≻ Clamp ≻ Lift）+ 四指线索驱动拇指信赖域重定位。",
-              pill: "L3 · 67.4% 异常成功恢复"
-            }
-          }
-        : {
-            l1: {
-              html: "<b>L1 Information Layer (What):</b> Tactile (12/3-ch), joint (16/5J) &amp; masked-RGB streams stay strictly role-private; peers exchange only compressed semantic tokens.",
-              pill: "L1 · Raw State Isolated"
-            },
-            l2: {
-              html: "<b>L2 Gating Layer (When):</b> Seven deterministic pre-lift rules gate communication at zero LLM cost—85.4% of grasps lift immediately with 0% over-intervention.",
-              pill: "L2 · 85.4% Zero-LLM Fast Path"
-            },
-            l3: {
-              html: "<b>L3 Resolution Layer (How):</b> Wakes solely on 14.6% real anomalies: strict safety-ordered veto (Abort ≻ Repos. ≻ Clamp ≻ Lift) + F-to-T trust-region wrist synthesis.",
-              pill: "L3 · 67.4% Anomalies Repaired"
-            }
-          };
-
-      if (capWrap) capWrap.setAttribute("data-layer", mode);
-      if (capTxt) capTxt.innerHTML = CAPS[mode].html;
-      if (capPill) capPill.textContent = CAPS[mode].pill;
-
-      const t = zh
-        ? {
-            l1Title: "私有感知瓶颈",
-            l1Tag: "传什么",
-            ffSens1: "12触觉 · 16关节",
-            ffSens2: "四指掩码视觉",
-            thSens1: "3触觉 · 5关节",
-            thSens2: "拇指掩码视觉",
-            privLbl: "角色私有注入",
-            ffTitle: "四指 LLM",
-            ffSub: "包络支撑",
-            thTitle: "拇指 LLM",
-            thSub: "对掌施力",
-            isoTxt: "原始状态隔离",
-            msgTag: "语义包 · Δ",
-            l1Foot: "220.6k tok/ep (−55.5%) · 零原始广播",
-            graspLbl: "抓取闭合",
-            l2Title: "事件触发门控",
-            l2Tag: "何时通",
-            l2Sub: "7 类确定性规则 · 零大模型核验",
-            thRead: "拇指 (1)",
-            ffRead: "四指 (4)",
-            l2FastH: "85.4% 快速通道 · 直接提拉",
-            l2FastS: "0 次额外 LLM · 1.74 s · 0% 误干预",
-            l2WaitH: "100 Hz 柔顺闭合 → 抬前校验",
-            l2WaitS: "接收 L1 抓取配置与期望接触信念",
-            l2ErrH: "14.6% 触觉异常 · 立即拦截！",
-            l2ErrS: "拇指欠压 (0.1 N) → 唤醒 L3 协商",
-            anomLbl: "异常触发",
-            l3Title: "安全共识与合成",
-            l3Tag: "如何解",
-            vetoH: "安全优先序一票否决",
-            v1: "中止", v2: "重定位", v3: "复夹", v4: "提拉",
-            voteRes: "四指:复夹 + 拇指:重定位 → 选 重定位",
-            asymH: "非对称跨角色合成（四指 → 拇指）",
-            fCueH: "四指线索",
-            fCueS: "Δ径向 · Δz",
-            tPoseH: "拇指信赖域",
-            tPoseS: "SE(3) 投影位姿",
-            l3Foot: "67.4% 成功重定位 · 0 次危险强提",
-            retryTxt: "至多 1 次有界重试 → 零大模型确定性复核"
-          }
-        : {
-            l1Title: "Sensory Bottleneck",
-            l1Tag: "WHAT",
-            ffSens1: "12-Ch · 16J",
-            ffSens2: "Masked RGB",
-            thSens1: "3-Ch · 5J",
-            thSens2: "Masked RGB",
-            privLbl: "Private Stream",
-            ffTitle: "4-Finger LLM",
-            ffSub: "Enclosure",
-            thTitle: "Thumb LLM",
-            thSub: "Opposition",
-            isoTxt: "Raw State Isolated",
-            msgTag: "Tag · Δ",
-            l1Foot: "220.6k tok/ep (−55.5%) · 0 Raw Broadcast",
-            graspLbl: "Grasp",
-            l2Title: "Event-Triggered Gate",
-            l2Tag: "WHEN",
-            l2Sub: "7 Deterministic Rules · 0 LLM Check",
-            thRead: "THUMB (1)",
-            ffRead: "4-FING (4)",
-            l2FastH: "85.4% Fast Path · Direct Lift",
-            l2FastS: "0 Extra LLM · 1.74 s · 0% Over-Interv.",
-            l2WaitH: "100 Hz Soft Closure → Verify",
-            l2WaitS: "Tracking L1 grasp config &amp; contact belief",
-            l2ErrH: "14.6% Anomaly · Lift Halted!",
-            l2ErrS: "Thumb miss (0.1 N) → Wake L3 consensus",
-            anomLbl: "Anomaly",
-            l3Title: "Consensus &amp; Synthesis",
-            l3Tag: "HOW",
-            vetoH: "Safety-Ordered Unilateral Veto",
-            v1: "Abort", v2: "Repos.", v3: "Clamp", v4: "Lift",
-            voteRes: "F: Clamp + T: Repos. → Winner: Repos.",
-            asymH: "Asymmetric Synthesis (F Cue → T Pose)",
-            fCueH: "F Cue",
-            fCueS: "Δradial · Δz",
-            tPoseH: "T Trust-Region",
-            tPoseS: "SE(3) Proj. Pose",
-            l3Foot: "67.4% Repositioned · 0 Unsafe Lifts",
-            retryTxt: "Retry ≤ 1 Bounded Attempt → 0-LLM Deterministic Re-Check"
-          };
-
-      // Live Hand Geometry centered at x = 448, tabletop y = 176 (exact match to CSS origins!)
-      const thColor  = isL3 ? "#FB923C" : "#C4B5FD";
-      const thStroke = isL3 ? "#FB923C" : "#A78BFA";
-      const fColor   = "#818CF8";
-      const canLiftCls   = isL2 ? "pf-grasp-lift" : (isL3 ? "pf-can-slip" : "");
-      const handMotion   = isL2 ? "pf-grasp-lift" : (isL3 ? "pf-hand-repair" : "");
-      const thumbMotion  = isL3 ? "pf-thumb-slip" : (isL2 ? "pf-thumb-fast" : "");
-      const fingerMotion = isL3 ? "pf-fingers-rep" : (isL2 ? "pf-fingers-fast" : "");
-
-      const handSvg = `
-        <g id="pf-hand-grasp-demo">
-          <line x1="398" y1="176" x2="498" y2="176" stroke="#334155" stroke-width="1.4" stroke-dasharray="3 3"/>
-          <ellipse class="${isL2 ? "pf-grasp-shadow" : ""}" cx="448" cy="176" rx="18" ry="3.2" fill="#020617" opacity="0.65"/>
-
-          <g class="${canLiftCls}">
-            <rect x="433" y="130" width="30" height="45" rx="4.5" fill="url(#pf-can-grad)" stroke="#94A3B8" stroke-width="1.1"/>
-            <rect x="434" y="143" width="28" height="16" fill="${isL3 ? "rgba(251,146,60,.36)" : "rgba(139,92,246,.34)"}"/>
-            <ellipse cx="448" cy="132" rx="15" ry="3.8" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.9"/>
-            <ellipse cx="448" cy="132" rx="9" ry="1.8" fill="#94A3B8" opacity="0.5"/>
-          </g>
-
-          <g class="${handMotion}">
-            <rect x="439" y="92" width="18" height="10" rx="3.5" fill="#1E293B" stroke="#475569" stroke-width="1.1"/>
-            <rect x="421" y="100" width="54" height="15" rx="7" fill="#1E293B" stroke="#64748B" stroke-width="1.2"/>
-            <text x="448" y="110.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="${isL3 ? "#FDBA74" : "#C4B5FD"}" font-family="JetBrains Mono, monospace">T / 4F</text>
-
-            <g class="${thumbMotion}">
-              <path d="M 424 110 L 414 135 L 428 152" fill="none" stroke="${thStroke}" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M 424 110 L 414 135 L 428 152" fill="none" stroke="#1E293B" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="414" cy="135" r="3" fill="#334155" stroke="${thStroke}" stroke-width="1"/>
-              <circle class="${isL3 ? "pf-pulse-warn" : "pf-pulse-ring"}" cx="430" cy="152" r="5.2" fill="none" stroke="${thColor}" stroke-width="${isL3 ? 1.9 : 1.4}"/>
-              <circle cx="430" cy="152" r="4.1" fill="${thColor}" filter="url(#${isL3 ? "pf-glow-a" : "pf-glow-v"})"/>
-            </g>
-
-            <g class="${fingerMotion}">
-              <path d="M 472 110 L 482 135 L 468 159" fill="none" stroke="#6366F1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M 472 110 L 482 135 L 468 159" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="482" cy="135" r="3.2" fill="#334155" stroke="#818CF8" stroke-width="1"/>
-              <circle class="pf-pulse-ring" cx="466" cy="149" r="5.6" fill="none" stroke="${fColor}" stroke-width="1.3"/>
-              <circle cx="466" cy="137" r="2.7" fill="${fColor}"/>
-              <circle cx="466" cy="145" r="2.7" fill="${fColor}"/>
-              <circle cx="466" cy="153" r="2.7" fill="${fColor}"/>
-              <circle cx="466" cy="161" r="2.5" fill="${fColor}"/>
-            </g>
-          </g>
-
-          ${isL2 ? `
-            <g class="pf-lift-cue">
-              <path d="M 398 160 L 398 140 M 394 145 L 398 140 L 402 145" fill="none" stroke="#A78BFA" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-          ` : isL3 ? `
-            <g class="pf-alert-blink">
-              <circle cx="398" cy="153" r="7" fill="#EA580C"/>
-              <text x="398" y="156.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF" font-family="Inter, sans-serif">!</text>
-            </g>
-          ` : ""}
-
-          <!-- Live Force Readouts inside L2 -->
-          <g>
-            <rect x="514" y="100" width="90" height="35" rx="8" fill="${isL3 ? "rgba(234,88,12,.22)" : "rgba(139,92,246,.16)"}" stroke="${thStroke}" stroke-width="1"/>
-            <text x="524" y="113" font-size="7.8" font-weight="700" fill="${isL3 ? "#FDBA74" : "#C4B5FD"}" font-family="JetBrains Mono, monospace">${t.thRead}</text>
-            <text x="524" y="128" font-size="11" font-weight="700" fill="${isL3 ? "#FFEDD5" : "#F5F3FF"}" font-family="JetBrains Mono, monospace">${isL3 ? "0.1 N !" : "2.1 N ✓"}</text>
-
-            <rect x="514" y="141" width="90" height="35" rx="8" fill="rgba(129,140,248,.14)" stroke="#6366F1" stroke-width="1"/>
-            <text x="524" y="154" font-size="7.8" font-weight="700" fill="#A5B4FC" font-family="JetBrains Mono, monospace">${t.ffRead}</text>
-            <text x="524" y="169" font-size="11" font-weight="700" fill="#EEF2FF" font-family="JetBrains Mono, monospace">4.8 N ✓</text>
-          </g>
-        </g>
-      `;
-
-      const l2BannerBg = isL2 ? "rgba(124,58,237,.28)" : (isL3 ? "rgba(234,88,12,.28)" : "rgba(51,65,85,.42)");
-      const l2BannerEc = isL2 ? "#A78BFA" : (isL3 ? "#FB923C" : "#475569");
-      const l2BannerH  = isL2 ? t.l2FastH : (isL3 ? t.l2ErrH : t.l2WaitH);
-      const l2BannerS  = isL2 ? t.l2FastS : (isL3 ? t.l2ErrS : t.l2WaitS);
-      const l2BannerHc = isL2 ? "#EDE9FE" : (isL3 ? "#FFEDD5" : "#E2E8F0");
-      const l2BannerSc = isL2 ? "#C4B5FD" : (isL3 ? "#FDBA74" : "#94A3B8");
-
-      svg.innerHTML = `
+      const defs = `
         <defs>
           <linearGradient id="pf-grad-b" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#2563EB"/>
-            <stop offset="100%" stop-color="#4F46E5"/>
+            <stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4F46E5"/>
           </linearGradient>
           <linearGradient id="pf-grad-v" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#7C3AED"/>
-            <stop offset="100%" stop-color="#4F46E5"/>
+            <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#4F46E5"/>
           </linearGradient>
           <linearGradient id="pf-grad-a" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#F59E0B"/>
-            <stop offset="100%" stop-color="#DC2626"/>
+            <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#DC2626"/>
           </linearGradient>
           <linearGradient id="pf-can-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#475569"/>
-            <stop offset="35%" stop-color="#94A3B8"/>
-            <stop offset="70%" stop-color="#64748B"/>
-            <stop offset="100%" stop-color="#334155"/>
+            <stop offset="0%" stop-color="#475569"/><stop offset="35%" stop-color="#94A3B8"/>
+            <stop offset="70%" stop-color="#64748B"/><stop offset="100%" stop-color="#334155"/>
           </linearGradient>
           <filter id="pf-glow-b" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
           <filter id="pf-glow-v" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
           <filter id="pf-glow-a" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-
-        <!-- ================================================================
-             STAGE L1: INFORMATION LAYER — ROLE-PRIVATE SENSORY BOTTLENECK
-             ================================================================ -->
-        <g class="pf-node" data-svg-layer="l1" style="cursor:pointer" opacity="${isL1 ? 1 : 0.62}">
-          <rect x="14" y="14" width="300" height="260" rx="18" fill="${isL1 ? "#F8FAFF" : "#FFFFFF"}" stroke="${isL1 ? "#4F46E5" : "#CBD5E1"}" stroke-width="${isL1 ? 2 : 1.2}"/>
-
-          <!-- L1 Header -->
-          <rect x="28" y="25" width="30" height="19" rx="9.5" fill="#E0E7FF" stroke="#818CF8" stroke-width="1"/>
-          <text x="43" y="37.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3" font-family="JetBrains Mono, monospace">L1</text>
-          <text x="65" y="38.5" font-size="13" font-weight="700" fill="#0F172A" font-family="Space Grotesk, sans-serif">${t.l1Title}</text>
-          <text x="300" y="38" text-anchor="end" font-size="9" font-weight="700" fill="#4F46E5" font-family="JetBrains Mono, monospace">${t.l1Tag}</text>
-
-          <!-- TOP LANE: 4-Finger Private Tri-Modal Sensing -> 4-Finger LLM -->
-          <rect x="28" y="54" width="122" height="64" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.1"/>
-          <!-- Animated 4-finger tactile bars -->
-          <g>
-            <rect class="pf-bar-live ${isL1 ? "pf-eq-1" : ""}" x="38" y="68" width="6.5" height="22" rx="3" fill="#4F46E5"/>
-            <rect class="pf-bar-live ${isL1 ? "pf-eq-2" : ""}" x="47" y="63" width="6.5" height="27" rx="3" fill="#3B82F6"/>
-            <rect class="pf-bar-live ${isL1 ? "pf-eq-3" : ""}" x="56" y="66" width="6.5" height="24" rx="3" fill="#6366F1"/>
-            <rect class="pf-bar-live ${isL1 ? "pf-eq-1" : ""}" x="65" y="72" width="6.5" height="18" rx="3" fill="#818CF8"/>
-          </g>
-          <!-- Mini Joint & Masked Visual chips -->
-          <rect x="76" y="63" width="68" height="15" rx="4.5" fill="#EEF2FF"/>
-          <text x="110" y="73.5" text-anchor="middle" font-size="8" font-weight="600" fill="#3730A3" font-family="JetBrains Mono, Inter, sans-serif">${t.ffSens1}</text>
-          <rect x="76" y="82" width="68" height="15" rx="4.5" fill="#F1F5F9"/>
-          <text x="110" y="92.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#475569" font-family="JetBrains Mono, Inter, sans-serif">${t.ffSens2}</text>
-          <text x="89" y="111" text-anchor="middle" font-size="8" font-weight="600" fill="#6366F1" font-family="Inter, sans-serif">${t.privLbl}</text>
-
-          <!-- Private Inject Arrow (Top) -->
-          <path d="M 150 86 L 194 86" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" class="${isL1 ? "pf-dash" : ""}"/>
-          <polygon points="196,86 189,82 189,90" fill="#4F46E5"/>
-          ${isL1 ? `
-            <circle r="3.6" fill="#4F46E5" filter="url(#pf-glow-b)">
-              <animateMotion dur="1.15s" repeatCount="indefinite" path="M 152 86 L 192 86"/>
-            </circle>
-          ` : ""}
-
-          <!-- 4-Finger LLM Agent Card -->
-          <rect x="197" y="57" width="103" height="58" rx="12" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.3"/>
-          <text x="248.5" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81" font-family="Space Grotesk, sans-serif">${t.ffTitle}</text>
-          <text x="248.5" y="99" text-anchor="middle" font-size="9.2" font-weight="500" fill="#4338CA" font-family="Inter, sans-serif">${t.ffSub}</text>
-
-          <!-- CENTER ISOLATION BARRIER + COMPRESSED BILATERAL CHANNEL -->
-          <g class="${isL1 ? "pf-iso-pulse" : ""}">
-            <line x1="28" y1="138" x2="188" y2="138" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <rect x="44" y="128" width="128" height="20" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
-            <text x="108" y="141" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B91C1C" font-family="Inter, sans-serif">⊘ ${t.isoTxt}</text>
-          </g>
-
-          <!-- Compressed Semantic Msg Exchange between 4-Finger LLM <-> Thumb LLM -->
-          <path d="M 228 115 L 228 159" fill="none" stroke="#4F46E5" stroke-width="1.8"/>
-          <polygon points="228,161 224.5,155 231.5,155" fill="#4F46E5"/>
-          <path d="M 269 161 L 269 117" fill="none" stroke="#EA580C" stroke-width="1.8"/>
-          <polygon points="269,115 265.5,121 272.5,121" fill="#EA580C"/>
-          ${isL1 ? `
-            <circle r="3.4" fill="#4F46E5" filter="url(#pf-glow-b)">
-              <animateMotion dur="1.3s" repeatCount="indefinite" path="M 228 117 L 228 158"/>
-            </circle>
-            <circle r="3.4" fill="#EA580C" filter="url(#pf-glow-a)">
-              <animateMotion dur="1.3s" begin="0.65s" repeatCount="indefinite" path="M 269 158 L 269 117"/>
-            </circle>
-          ` : ""}
-          <rect x="207" y="128.5" width="83" height="19" rx="9.5" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.1"/>
-          <text x="248.5" y="141" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5B21B6" font-family="JetBrains Mono, monospace">${t.msgTag}</text>
-
-          <!-- BOTTOM LANE: Thumb Private Tri-Modal Sensing -> Thumb LLM -->
-          <rect x="28" y="160" width="122" height="64" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.1"/>
-          <!-- Animated 3-pad thumb tactile pulse -->
-          <g>
-            <rect class="pf-bar-live ${isL1 ? "pf-eq-2" : ""}" x="40" y="171" width="14" height="8" rx="3.5" fill="#C2410C"/>
-            <rect class="pf-bar-live ${isL1 ? "pf-eq-1" : ""}" x="43" y="182" width="14" height="8" rx="3.5" fill="#EA580C"/>
-            <rect class="pf-bar-live ${isL1 ? "pf-eq-3" : ""}" x="46" y="193" width="14" height="8" rx="3.5" fill="#FB923C"/>
-          </g>
-          <rect x="76" y="169" width="68" height="15" rx="4.5" fill="#FFF7ED"/>
-          <text x="110" y="179.5" text-anchor="middle" font-size="8" font-weight="600" fill="#9A3412" font-family="JetBrains Mono, Inter, sans-serif">${t.thSens1}</text>
-          <rect x="76" y="188" width="68" height="15" rx="4.5" fill="#F1F5F9"/>
-          <text x="110" y="198.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#475569" font-family="JetBrains Mono, Inter, sans-serif">${t.thSens2}</text>
-          <text x="89" y="217" text-anchor="middle" font-size="8" font-weight="600" fill="#EA580C" font-family="Inter, sans-serif">${t.privLbl}</text>
-
-          <!-- Private Inject Arrow (Bottom) -->
-          <path d="M 150 192 L 194 192" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" class="${isL1 ? "pf-dash" : ""}"/>
-          <polygon points="196,192 189,188 189,196" fill="#EA580C"/>
-          ${isL1 ? `
-            <circle r="3.6" fill="#EA580C" filter="url(#pf-glow-a)">
-              <animateMotion dur="1.15s" begin="0.35s" repeatCount="indefinite" path="M 152 192 L 192 192"/>
-            </circle>
-          ` : ""}
-
-          <!-- Thumb LLM Agent Card -->
-          <rect x="197" y="163" width="103" height="58" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.3"/>
-          <text x="248.5" y="187" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${t.thTitle}</text>
-          <text x="248.5" y="205" text-anchor="middle" font-size="9.2" font-weight="500" fill="#C2410C" font-family="Inter, sans-serif">${t.thSub}</text>
-
-          <!-- L1 Footer Metric Pill -->
-          <rect x="28" y="238" width="272" height="23" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="0.9"/>
-          <text x="164" y="253" text-anchor="middle" font-size="8.8" font-weight="600" fill="#3730A3" font-family="JetBrains Mono, monospace">${t.l1Foot}</text>
-        </g>
-
-        <!-- CONNECTOR: L1 -> L2 (Grasp) -->
-        <g>
-          <path d="M 314 140 L 354 140" fill="none" stroke="${isL1 || isL2 ? "#EDE9FE" : "#E2E8F0"}" stroke-width="5" stroke-linecap="round"/>
-          <path d="M 314 140 L 354 140" fill="none" stroke="url(#pf-grad-v)" stroke-width="2.2" stroke-linecap="round" class="${isL1 || isL2 ? "pf-dash" : ""}"/>
-          <polygon points="356,140 348,135.5 348,144.5" fill="#7C3AED"/>
-          <text x="335" y="129" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5B21B6" font-family="Inter, sans-serif">${t.graspLbl}</text>
-          ${isL1 || isL2 ? `
-            <circle r="4.2" fill="#7C3AED" filter="url(#pf-glow-v)">
-              <animateMotion dur="1.15s" repeatCount="indefinite" path="M 315 140 L 352 140"/>
-            </circle>
-          ` : ""}
-        </g>
-
-        <!-- ================================================================
-             STAGE L2: GATING LAYER — EVENT-TRIGGERED ZERO-LLM FAST PATH
-             ================================================================ -->
-        <g class="pf-node" data-svg-layer="l2" style="cursor:pointer" opacity="${isL2 || isL3 ? 1 : 0.72}">
-          <rect x="356" y="14" width="266" height="260" rx="18" fill="#0F172A" stroke="${isL2 ? "#8B5CF6" : (isL3 ? "#F59E0B" : "#475569")}" stroke-width="${isL2 || isL3 ? 2.2 : 1.3}"/>
-
-          <!-- L2 Header -->
-          <rect x="370" y="25" width="30" height="19" rx="9.5" fill="${isL3 ? "rgba(245,158,11,.25)" : "rgba(139,92,246,.30)"}" stroke="${isL3 ? "#FBBF24" : "#A78BFA"}" stroke-width="1"/>
-          <text x="385" y="37.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isL3 ? "#FDE68A" : "#DDD6FE"}" font-family="JetBrains Mono, monospace">L2</text>
-          <text x="407" y="38.5" font-size="13" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk, sans-serif">${t.l2Title}</text>
-          <text x="608" y="38" text-anchor="end" font-size="9" font-weight="700" fill="${isL3 ? "#FBBF24" : "#C4B5FD"}" font-family="JetBrains Mono, monospace">${t.l2Tag}</text>
-          <text x="370" y="57" font-size="9.3" font-weight="500" fill="#94A3B8" font-family="Inter, sans-serif">${t.l2Sub}</text>
-
-          <!-- Live 60fps Robotic Hand Grasping Demo + Tactile Force Readouts -->
-          ${handSvg}
-
-          <!-- L2 Routing Verdict Banner (Fast Path vs. Anomaly) -->
-          <rect x="370" y="196" width="238" height="64" rx="12" fill="${l2BannerBg}" stroke="${l2BannerEc}" stroke-width="1.2"/>
-          <text x="489" y="220" text-anchor="middle" font-size="12.2" font-weight="700" fill="${l2BannerHc}" font-family="Space Grotesk, sans-serif">${l2BannerH}</text>
-          <text x="489" y="242" text-anchor="middle" font-size="9.4" font-weight="500" fill="${l2BannerSc}" font-family="Inter, sans-serif">${l2BannerS}</text>
-        </g>
-
-        <!-- CONNECTOR: L2 -> L3 (Anomaly Trigger) -->
-        <g opacity="${isL3 ? 1 : 0.35}">
-          <path d="M 622 108 L 662 108" fill="none" stroke="${isL3 ? "#FFEDD5" : "#E2E8F0"}" stroke-width="${isL3 ? 5 : 2}" stroke-linecap="round"/>
-          <path d="M 622 108 L 662 108" fill="none" stroke="${isL3 ? "url(#pf-grad-a)" : "#94A3B8"}" stroke-width="2.2" stroke-linecap="round" class="${isL3 ? "pf-dash" : ""}"/>
-          <polygon points="664,108 656,103.5 656,112.5" fill="${isL3 ? "#DC2626" : "#94A3B8"}"/>
-          <text x="643" y="96" text-anchor="middle" font-size="8.4" font-weight="700" fill="${isL3 ? "#DC2626" : "#64748B"}" font-family="Inter, sans-serif">${t.anomLbl}</text>
-          ${isL3 ? `
-            <circle r="4.5" fill="#EA580C" filter="url(#pf-glow-a)">
-              <animateMotion dur="1.0s" repeatCount="indefinite" path="M 623 108 L 660 108"/>
-            </circle>
-          ` : ""}
-        </g>
-
-        <!-- ================================================================
-             STAGE L3: RESOLUTION LAYER — SAFETY VETO & ASYMMETRIC SYNTHESIS
-             ================================================================ -->
-        <g class="pf-node" data-svg-layer="l3" style="cursor:pointer" opacity="${isL3 ? 1 : 0.56}">
-          <rect x="664" y="14" width="282" height="260" rx="18" fill="${isL3 ? "#FFFBF9" : "#FFFFFF"}" stroke="${isL3 ? "#EA580C" : "#CBD5E1"}" stroke-width="${isL3 ? 2 : 1.2}"/>
-
-          <!-- L3 Header -->
-          <rect x="678" y="25" width="30" height="19" rx="9.5" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
-          <text x="693" y="37.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C" font-family="JetBrains Mono, monospace">L3</text>
-          <text x="715" y="38.5" font-size="13" font-weight="700" fill="#0F172A" font-family="Space Grotesk, sans-serif">${t.l3Title}</text>
-          <text x="932" y="38" text-anchor="end" font-size="9" font-weight="700" fill="#DC2626" font-family="JetBrains Mono, monospace">${t.l3Tag}</text>
-
-          <!-- Sub-Panel 1: Safety-Ordered Veto Lattice -->
-          <rect x="678" y="54" width="254" height="84" rx="12" fill="#FFFFFF" stroke="${isL3 ? "#FECACA" : "#E2E8F0"}" stroke-width="1.1"/>
-          <text x="690" y="71" font-size="9.2" font-weight="700" fill="#B91C1C" font-family="Inter, sans-serif">${t.vetoH}</text>
-
-          <!-- Priority Chain: Abort > Repos. > Clamp > Lift -->
-          <g>
-            <rect x="687" y="80" width="48" height="23" rx="7" fill="#FEE2E2" stroke="#F87171" stroke-width="1"/>
-            <text x="711" y="94.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#991B1B" font-family="Inter, sans-serif">${t.v1}</text>
-            <text x="741.5" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626" font-family="JetBrains Mono, monospace">&gt;</text>
-
-            <g class="${isL3 ? "pf-veto-win" : ""}">
-              <rect x="748" y="80" width="54" height="23" rx="7" fill="${isL3 ? "#EA580C" : "#FFF7ED"}" stroke="#EA580C" stroke-width="${isL3 ? 1.5 : 1}"/>
-              <text x="775" y="94.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="${isL3 ? "#FFFFFF" : "#9A3412"}" font-family="Inter, sans-serif">${t.v2}</text>
-            </g>
-            <text x="808.5" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626" font-family="JetBrains Mono, monospace">&gt;</text>
-
-            <rect x="815" y="80" width="50" height="23" rx="7" fill="#EEF2FF" stroke="#818CF8" stroke-width="1"/>
-            <text x="840" y="94.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#3730A3" font-family="Inter, sans-serif">${t.v3}</text>
-            <text x="871.5" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626" font-family="JetBrains Mono, monospace">&gt;</text>
-
-            <rect x="878" y="80" width="45" height="23" rx="7" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
-            <text x="900.5" y="94.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#065F46" font-family="Inter, sans-serif">${t.v4}</text>
-          </g>
-
-          <!-- Vote aggregation summary -->
-          <rect x="687" y="111" width="236" height="19" rx="6" fill="#FFF7ED"/>
-          <text x="805" y="123.5" text-anchor="middle" font-size="8.4" font-weight="600" fill="#9A3412" font-family="JetBrains Mono, monospace">${t.voteRes}</text>
-
-          <!-- Sub-Panel 2: Asymmetric Cross-Role Synthesis (F Cue -> T Trust-Region Pose) -->
-          <rect x="678" y="146" width="254" height="84" rx="12" fill="#FFFFFF" stroke="${isL3 ? "#FED7AA" : "#E2E8F0"}" stroke-width="1.1"/>
-          <text x="690" y="163" font-size="9.2" font-weight="700" fill="#C2410C" font-family="Inter, sans-serif">${t.asymH}</text>
-
-          <!-- Left: 4-Finger Directional Cue -->
-          <rect x="686" y="173" width="74" height="46" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.1"/>
-          <text x="723" y="192" text-anchor="middle" font-size="9.4" font-weight="700" fill="#312E81" font-family="Space Grotesk, sans-serif">${t.fCueH}</text>
-          <text x="723" y="208" text-anchor="middle" font-size="7.8" font-weight="600" fill="#4F46E5" font-family="JetBrains Mono, monospace">${t.fCueS}</text>
-
-          <!-- Animated Cue Transfer Arrow -->
-          <path d="M 761 196 L 792 196" fill="none" stroke="#EA580C" stroke-width="2" class="${isL3 ? "pf-dash" : ""}"/>
-          <polygon points="794,196 787,192 787,200" fill="#EA580C"/>
-          ${isL3 ? `
-            <circle r="3.6" fill="#4F46E5" filter="url(#pf-glow-b)">
-              <animateMotion dur="1.1s" repeatCount="indefinite" path="M 762 196 L 791 196"/>
-            </circle>
-          ` : ""}
-
-          <!-- Right: Thumb Trust-Region SE(3) Projection -->
-          <rect x="796" y="173" width="128" height="46" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.1"/>
-          <g transform="translate(815, 196)">
-            <circle cx="0" cy="0" r="13" fill="rgba(251,146,60,.15)" stroke="#EA580C" stroke-width="1.1" stroke-dasharray="3 2" class="${isL3 ? "pf-trust-ring" : ""}"/>
-            <circle cx="-4" cy="3" r="2.2" fill="#94A3B8"/>
-            <path d="M -3 2 L 4 -3" stroke="#EA580C" stroke-width="1.4" stroke-linecap="round"/>
-            <circle cx="5" cy="-4" r="2.8" fill="#EA580C"/>
-          </g>
-          <text x="878" y="192" text-anchor="middle" font-size="9" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${t.tPoseH}</text>
-          <text x="878" y="208" text-anchor="middle" font-size="7.6" font-weight="600" fill="#C2410C" font-family="JetBrains Mono, monospace">${t.tPoseS}</text>
-
-          <!-- L3 Footer Metric Pill -->
-          <rect x="678" y="238" width="254" height="23" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="0.9"/>
-          <text x="805" y="253" text-anchor="middle" font-size="8.8" font-weight="600" fill="#B91C1C" font-family="JetBrains Mono, monospace">${t.l3Foot}</text>
-        </g>
-
-        <!-- ================================================================
-             ANIMATED RETURN LOOP: L3 -> L2 (Retry <= 1 -> 0-LLM Re-Check)
-             ================================================================ -->
-        <g opacity="${isL3 ? 1 : 0.28}">
-          <path d="M 805 274 C 805 304, 489 304, 489 278" fill="none" stroke="${isL3 ? "#EA580C" : "#CBD5E1"}" stroke-width="${isL3 ? 2.4 : 1.3}" class="${isL3 ? "pf-dash-slow" : ""}"/>
-          <polygon points="489,274 484,283 494,283" fill="${isL3 ? "#EA580C" : "#CBD5E1"}"/>
-          ${isL3 ? `
-            <circle r="4.6" fill="#EA580C" filter="url(#pf-glow-a)">
-              <animateMotion dur="1.7s" repeatCount="indefinite" path="M 805 274 C 805 304, 489 304, 489 278"/>
-            </circle>
-            <circle r="2.9" fill="#FDBA74">
-              <animateMotion dur="1.7s" begin="0.85s" repeatCount="indefinite" path="M 805 274 C 805 304, 489 304, 489 278"/>
-            </circle>
-          ` : ""}
-          <rect x="498" y="290" width="298" height="21" rx="10.5" fill="${isL3 ? "#FFF7ED" : "#F8FAFC"}" stroke="${isL3 ? "#FDBA74" : "#E2E8F0"}" stroke-width="1"/>
-          <text x="647" y="303.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="${isL3 ? "#C2410C" : "#64748B"}" font-family="Inter, sans-serif">${t.retryTxt}</text>
-        </g>
       `;
 
-      // Make clicking any SVG stage box jump directly to that layer
-      svg.querySelectorAll("[data-svg-layer]").forEach((gEl) => {
-        gEl.addEventListener("click", () => {
-          setMode(gEl.getAttribute("data-svg-layer"), true);
-        });
-      });
+      let scene = "";
+
+      if (isL1) {
+        // ====================================================================
+        // SCENE L1 (960x304): ROLE-PRIVATE SENSORY BOTTLENECK (WHAT)
+        // ====================================================================
+        const s = zh
+          ? {
+              ffSens: "四指私有感知（仅四指可见）",
+              thSens: "拇指私有感知（仅拇指可见）",
+              tac: "触觉", jnt: "关节状态", vis: "掩码视觉",
+              ffTac: "12 通道力", ffJnt: "16 关节角", ffVis: "仅显四指",
+              thTac: "3 通道力", thJnt: "5 关节角", thVis: "仅显拇指",
+              iso: "⊘ 原始触觉 / 关节 / 掩码视觉严格隔离 · 绝不跨角色广播",
+              priv: "私有注入",
+              ffLLM: "四指 LLM", ffSub: "包络 · 展指 · 负载均衡",
+              thLLM: "拇指 LLM", thSub: "对掌 · 腕部 SE(3) 位姿",
+              msgH: "压缩语义消息",
+              msg1: "接触信念标签", msg2: "有界增量反提议",
+              impEy: "上下文与开销收益",
+              impSub: "单回合 Token 消耗",
+              bar1: "全程广播 / 全量校验", bar2: "L1 私有感知瓶颈",
+              impBadge: "5.2× 单位 Token 成功率",
+              impFoot: "0 字节原始感知跨角色泄露"
+            }
+          : {
+              ffSens: "Four-Finger Private Sensing",
+              thSens: "Thumb Private Sensing",
+              tac: "Tactile", jnt: "Joints", vis: "Visual",
+              ffTac: "12 sensors", ffJnt: "16 joints", ffVis: "4F masked",
+              thTac: "3 sensors", thJnt: "5 joints", thVis: "Thumb only",
+              iso: "⊘ Raw Sensory Streams Strictly Isolated · Never Cross Roles",
+              priv: "Private",
+              ffLLM: "4-Finger LLM", ffSub: "Enclosure · Spread · Load",
+              thLLM: "Thumb LLM", thSub: "Opposition · Wrist SE(3)",
+              msgH: "Compressed Msg",
+              msg1: "Semantic Belief Tag", msg2: "Bounded Δ Proposal",
+              impEy: "TOKEN &amp; CONTEXT IMPACT",
+              impSub: "Episode Token Budget",
+              bar1: "Always-On Context", bar2: "L1 Bottleneck",
+              impBadge: "5.2× Higher SR / 100k Tok",
+              impFoot: "0 Raw Cross-Role Broadcast"
+            };
+
+        scene = `
+          <g class="pf-scene-root">
+            <!-- LEFT TOP: Four-Finger Private Tri-Modal Sensing -->
+            <rect x="18" y="16" width="356" height="112" rx="16" fill="#F6F8FF" stroke="#C7D2FE" stroke-width="1.4"/>
+            <text x="34" y="38" font-size="12.5" font-weight="700" fill="#312E81" font-family="Space Grotesk, sans-serif">${s.ffSens}</text>
+
+            <!-- Tile 1: 4F Tactile (Live Equalizer) -->
+            <rect x="30" y="48" width="106" height="68" rx="11" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.1"/>
+            <g>
+              <rect class="pf-bar-live pf-eq-1" x="62" y="62" width="7.5" height="22" rx="3.2" fill="#4F46E5"/>
+              <rect class="pf-bar-live pf-eq-2" x="73" y="56" width="7.5" height="28" rx="3.2" fill="#3B82F6"/>
+              <rect class="pf-bar-live pf-eq-3" x="84" y="60" width="7.5" height="24" rx="3.2" fill="#6366F1"/>
+              <rect class="pf-bar-live pf-eq-1" x="95" y="66" width="7.5" height="18" rx="3.2" fill="#818CF8"/>
+            </g>
+            <text x="83" y="99" text-anchor="middle" font-size="10.8" font-weight="700" fill="#312E81" font-family="Inter, sans-serif">${s.tac}</text>
+            <text x="83" y="111.5" text-anchor="middle" font-size="9.4" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.ffTac}</text>
+
+            <!-- Tile 2: 4F Joints -->
+            <rect x="143" y="48" width="106" height="68" rx="11" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.1"/>
+            <g stroke="#4F46E5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 173 78 L 188 62 L 204 61 L 217 72"/>
+              <circle cx="173" cy="78" r="3.4" fill="#FFFFFF"/>
+              <circle cx="188" cy="62" r="3.4" fill="#FFFFFF"/>
+              <circle cx="204" cy="61" r="3.4" fill="#FFFFFF"/>
+              <circle cx="217" cy="72" r="3.4" fill="#4F46E5"/>
+            </g>
+            <text x="196" y="99" text-anchor="middle" font-size="10.8" font-weight="700" fill="#312E81" font-family="Inter, sans-serif">${s.jnt}</text>
+            <text x="196" y="111.5" text-anchor="middle" font-size="9.4" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.ffJnt}</text>
+
+            <!-- Tile 3: 4F Masked Visual -->
+            <rect x="256" y="48" width="106" height="68" rx="11" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.1"/>
+            <g>
+              <rect x="287" y="57" width="44" height="28" rx="5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+              <rect x="288.5" y="58.5" width="14" height="25" rx="3" fill="#CBD5E1"/>
+              <line x1="303" y1="59" x2="303" y2="83" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>
+              <circle cx="311" cy="66" r="2.7" fill="#4F46E5"/>
+              <circle cx="318" cy="64" r="2.7" fill="#4F46E5"/>
+              <circle cx="324" cy="67" r="2.7" fill="#4F46E5"/>
+              <circle cx="317" cy="76" r="2.7" fill="#6366F1"/>
+            </g>
+            <text x="309" y="99" text-anchor="middle" font-size="10.8" font-weight="700" fill="#312E81" font-family="Inter, sans-serif">${s.vis}</text>
+            <text x="309" y="111.5" text-anchor="middle" font-size="9.4" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.ffVis}</text>
+
+            <!-- CENTER FULL-SPAN ISOLATION BARRIER -->
+            <g class="pf-iso-pulse">
+              <line x1="18" y1="152" x2="32" y2="152" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="360" y1="152" x2="374" y2="152" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <rect x="34" y="139" width="324" height="26" rx="13" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+              <text x="196" y="155.5" text-anchor="middle" font-size="10.4" font-weight="700" fill="#B91C1C" font-family="Inter, sans-serif">${s.iso}</text>
+            </g>
+
+            <!-- LEFT BOTTOM: Thumb Private Tri-Modal Sensing -->
+            <rect x="18" y="176" width="356" height="112" rx="16" fill="#FFF8F3" stroke="#FED7AA" stroke-width="1.4"/>
+            <text x="34" y="198" font-size="12.5" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${s.thSens}</text>
+
+            <!-- Tile 1: Thumb Tactile -->
+            <rect x="30" y="208" width="106" height="68" rx="11" fill="#FFFFFF" stroke="#FFEDD5" stroke-width="1.1"/>
+            <g>
+              <rect class="pf-bar-live pf-eq-2" x="72" y="216" width="18" height="8" rx="3.5" fill="#C2410C"/>
+              <rect class="pf-bar-live pf-eq-1" x="75" y="226" width="18" height="8" rx="3.5" fill="#EA580C"/>
+              <rect class="pf-bar-live pf-eq-3" x="78" y="236" width="18" height="8" rx="3.5" fill="#FB923C"/>
+            </g>
+            <text x="83" y="259" text-anchor="middle" font-size="10.8" font-weight="700" fill="#9A3412" font-family="Inter, sans-serif">${s.tac}</text>
+            <text x="83" y="271.5" text-anchor="middle" font-size="9.4" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.thTac}</text>
+
+            <!-- Tile 2: Thumb Joints -->
+            <rect x="143" y="208" width="106" height="68" rx="11" fill="#FFFFFF" stroke="#FFEDD5" stroke-width="1.1"/>
+            <g stroke="#EA580C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 176 240 L 195 224 L 216 221"/>
+              <circle cx="176" cy="240" r="3.4" fill="#FFFFFF"/>
+              <circle cx="195" cy="224" r="3.4" fill="#FFFFFF"/>
+              <circle cx="216" cy="221" r="3.4" fill="#EA580C"/>
+            </g>
+            <text x="196" y="259" text-anchor="middle" font-size="10.8" font-weight="700" fill="#9A3412" font-family="Inter, sans-serif">${s.jnt}</text>
+            <text x="196" y="271.5" text-anchor="middle" font-size="9.4" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.thJnt}</text>
+
+            <!-- Tile 3: Thumb Masked Visual -->
+            <rect x="256" y="208" width="106" height="68" rx="11" fill="#FFFFFF" stroke="#FFEDD5" stroke-width="1.1"/>
+            <g>
+              <rect x="287" y="217" width="44" height="28" rx="5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+              <rect x="307" y="218.5" width="22.5" height="25" rx="3" fill="#CBD5E1"/>
+              <line x1="306" y1="219" x2="306" y2="243" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>
+              <circle cx="297" cy="231" r="5.5" fill="rgba(234,88,12,.18)" stroke="#FB923C" stroke-width="1"/>
+              <circle cx="297" cy="231" r="3.1" fill="#EA580C"/>
+            </g>
+            <text x="309" y="259" text-anchor="middle" font-size="10.8" font-weight="700" fill="#9A3412" font-family="Inter, sans-serif">${s.vis}</text>
+            <text x="309" y="271.5" text-anchor="middle" font-size="9.4" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.thVis}</text>
+
+            <!-- PRIVATE INJECTION FLOW ARROWS -->
+            <path d="M 374 72 L 440 72" fill="none" stroke="#E0E7FF" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 374 72 L 440 72" fill="none" stroke="url(#pf-grad-b)" stroke-width="2.4" stroke-linecap="round" class="pf-dash"/>
+            <polygon points="444,72 435,66.5 435,77.5" fill="#4F46E5"/>
+            <text x="408" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#4F46E5" font-family="Inter, sans-serif">${s.priv}</text>
+            <circle r="4.5" fill="#4F46E5" filter="url(#pf-glow-b)">
+              <animateMotion dur="1.15s" repeatCount="indefinite" path="M 376 72 L 438 72"/>
+            </circle>
+
+            <path d="M 374 232 L 440 232" fill="none" stroke="#FFEDD5" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 374 232 L 440 232" fill="none" stroke="url(#pf-grad-a)" stroke-width="2.4" stroke-linecap="round" class="pf-dash"/>
+            <polygon points="444,232 435,226.5 435,237.5" fill="#EA580C"/>
+            <text x="408" y="220" text-anchor="middle" font-size="10" font-weight="700" fill="#EA580C" font-family="Inter, sans-serif">${s.priv}</text>
+            <circle r="4.5" fill="#EA580C" filter="url(#pf-glow-a)">
+              <animateMotion dur="1.15s" begin="0.45s" repeatCount="indefinite" path="M 376 232 L 438 232"/>
+            </circle>
+
+            <!-- CENTER-RIGHT: 4-Finger LLM & Thumb LLM + Spacious Bilateral Compressed Msg -->
+            <rect x="446" y="18" width="234" height="72" rx="15" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.6"/>
+            <text x="563" y="48" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312E81" font-family="Space Grotesk, sans-serif">${s.ffLLM}</text>
+            <text x="563" y="71" text-anchor="middle" font-size="11" font-weight="500" fill="#4338CA" font-family="Inter, sans-serif">${s.ffSub}</text>
+
+            <rect x="446" y="214" width="234" height="72" rx="15" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6"/>
+            <text x="563" y="244" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${s.thLLM}</text>
+            <text x="563" y="267" text-anchor="middle" font-size="11" font-weight="500" fill="#C2410C" font-family="Inter, sans-serif">${s.thSub}</text>
+
+            <!-- Unobstructed Bilateral Semantic Channel Arrows (left) + Clear Message Card (right) -->
+            <path d="M 474 90 L 474 208" fill="none" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="474,213 469,204 479,204" fill="#4F46E5"/>
+            <circle r="4.3" fill="#4F46E5" filter="url(#pf-glow-b)">
+              <animateMotion dur="1.45s" repeatCount="indefinite" path="M 474 93 L 474 206"/>
+            </circle>
+
+            <path d="M 498 214 L 498 96" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="498,91 493,100 503,100" fill="#EA580C"/>
+            <circle r="4.3" fill="#EA580C" filter="url(#pf-glow-a)">
+              <animateMotion dur="1.45s" begin="0.72s" repeatCount="indefinite" path="M 498 211 L 498 98"/>
+            </circle>
+
+            <line x1="498" y1="152" x2="516" y2="152" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <circle cx="516" cy="152" r="2.6" fill="#7C3AED"/>
+
+            <rect x="516" y="109" width="164" height="86" rx="13" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.4"/>
+            <text x="598" y="131" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5B21B6" font-family="Space Grotesk, sans-serif">${s.msgH}</text>
+            <rect x="528" y="141" width="140" height="20" rx="6" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="0.9"/>
+            <text x="598" y="154.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#5B21B6" font-family="Inter, sans-serif">${s.msg1}</text>
+            <rect x="528" y="166" width="140" height="20" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="0.9"/>
+            <text x="598" y="179.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="#3730A3" font-family="Inter, sans-serif">${s.msg2}</text>
+
+            <!-- Connector to Impact Card -->
+            <path d="M 680 152 L 704 152" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4 4"/>
+            <polygon points="706,152 699,147.5 699,156.5" fill="#7C3AED"/>
+
+            <!-- FAR RIGHT: Token Savings & Efficiency Card -->
+            <rect x="708" y="18" width="234" height="268" rx="16" fill="#FAF8FF" stroke="#DDD6FE" stroke-width="1.4"/>
+            <text x="726" y="42" font-size="9.8" font-weight="700" fill="#5B21B6" font-family="JetBrains Mono, monospace">${s.impEy}</text>
+            <text x="726" y="84" font-size="31" font-weight="700" fill="#4F46E5" font-family="Space Grotesk, sans-serif">−55.5%</text>
+            <text x="726" y="106" font-size="12" font-weight="600" fill="#334155" font-family="Inter, sans-serif">${s.impSub}</text>
+
+            <!-- Animated Bar Comparison -->
+            <text x="726" y="138" font-size="10.2" font-weight="600" fill="#64748B" font-family="Inter, sans-serif">${s.bar1}</text>
+            <text x="924" y="138" text-anchor="end" font-size="10.2" font-weight="600" fill="#64748B" font-family="JetBrains Mono, monospace">495.5k</text>
+            <rect x="726" y="145" width="198" height="12" rx="6" fill="#E2E8F0"/>
+            <rect class="pf-bar-grow" x="726" y="145" width="198" height="12" rx="6" fill="#94A3B8"/>
+
+            <text x="726" y="181" font-size="10.5" font-weight="700" fill="#312E81" font-family="Inter, sans-serif">${s.bar2}</text>
+            <text x="924" y="181" text-anchor="end" font-size="10.8" font-weight="700" fill="#4F46E5" font-family="JetBrains Mono, monospace">220.6k</text>
+            <rect x="726" y="188" width="198" height="12" rx="6" fill="#E0E7FF"/>
+            <rect class="pf-bar-grow" x="726" y="188" width="88" height="12" rx="6" fill="url(#pf-grad-b)"/>
+
+            <rect x="726" y="220" width="198" height="28" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+            <text x="825" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730A3" font-family="Inter, sans-serif">${s.impBadge}</text>
+            <text x="825" y="269" text-anchor="middle" font-size="10" font-weight="600" fill="#64748B" font-family="Inter, sans-serif">${s.impFoot}</text>
+          </g>
+        `;
+      } else if (isL2) {
+        // ====================================================================
+        // SCENE L2 (960x304): EVENT-TRIGGERED ZERO-LLM FAST PATH (WHEN)
+        // ====================================================================
+        const s = zh
+          ? {
+              camTitle: "抬前实时触觉遥测",
+              thLbl: "拇指 (1)", ffLbl: "四指 (4)",
+              camFoot: "7 类触觉检查全部达标 · 1.74 s ✓",
+              gateH: "确定性抬前触觉门控",
+              gateS: "零大模型调用 · 7 类物理规则瞬时核验",
+              r1: "拇指对掌接触力处于安全区间",
+              r2: "四指包络受力均衡、无单指过载",
+              r3: "无非活动手指碰撞或单侧推偏",
+              r4: "物体零滑移、零倾倒偏移",
+              gateDec: "异常集合 V = ∅ → 零开销放行",
+              fastH: "直接提拉",
+              fastSub: "零大模型 · 1.74 s 瞬时放行",
+              fastPill: "单次抓取提速 2.4×（14.24 s vs. 33.68 s）",
+              cmpH: "稳固抓取误干预对比（避免过度干预）",
+              cmp1: "DUA-Evo 快速通道", cmp1r: "0% 误干预 → 83.0% SR",
+              cmp2: "全程 LLM 校验", cmp2r: "26.7% 误干预 → 36.0% SR"
+            }
+          : {
+              camTitle: "Live Pre-Lift Telemetry",
+              thLbl: "THUMB (1)", ffLbl: "4-FING (4)",
+              camFoot: "All 7 Tactile Checks Passed · 1.74 s ✓",
+              gateH: "Deterministic Pre-Lift Gate",
+              gateS: "Zero LLM Calls · 7 Physical Rules",
+              r1: "Thumb opposition force in safe band",
+              r2: "Four-finger load balanced &amp; safe",
+              r3: "No idle-finger collision or push",
+              r4: "Zero object slip or tilt motion",
+              gateDec: "Violations V = ∅ → Fast Path",
+              fastH: "Direct Lift",
+              fastSub: "0 Extra LLM · 1.74 s Check",
+              fastPill: "2.4× Faster per Grasp (14.24 s vs. 33.68 s)",
+              cmpH: "False Intervention on Clean Grasps",
+              cmp1: "DUA-Evo Fast Path", cmp1r: "0% → 83.0% SR",
+              cmp2: "Always-On LLM", cmp2r: "26.7% → 36.0% SR"
+            };
+
+        scene = `
+          <g class="pf-scene-root">
+            <!-- LEFT: Dark Obsidian Live 60fps Hand Grasping Can Demo -->
+            <rect x="18" y="16" width="298" height="272" rx="18" fill="#0F172A" stroke="#7C3AED" stroke-width="2"/>
+            <text x="36" y="42" font-size="13" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk, sans-serif">${s.camTitle}</text>
+            <text x="300" y="41" text-anchor="end" font-size="9.5" font-weight="700" fill="#C4B5FD" font-family="JetBrains Mono, monospace">100 Hz</text>
+
+            <!-- Hand + Can centered at cx = 124, tabletop y = 204 -->
+            <g>
+              <line x1="64" y1="204" x2="184" y2="204" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <ellipse class="pf-grasp-shadow" cx="124" cy="204" rx="22" ry="4" fill="#020617" opacity="0.68"/>
+
+              <g class="pf-grasp-lift">
+                <rect x="106" y="150" width="36" height="53" rx="5" fill="url(#pf-can-grad)" stroke="#94A3B8" stroke-width="1.2"/>
+                <rect x="107" y="165" width="34" height="19" fill="rgba(139,92,246,.36)"/>
+                <ellipse cx="124" cy="152" rx="18" ry="4.4" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
+              </g>
+
+              <g class="pf-grasp-lift">
+                <rect x="113" y="101" width="22" height="12" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+                <rect x="92" y="110" width="64" height="18" rx="8.5" fill="#1E293B" stroke="#64748B" stroke-width="1.3"/>
+                <text x="124" y="122" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C4B5FD" font-family="JetBrains Mono, monospace">T / 4F</text>
+
+                <!-- Opposing Thumb (origin 96, 122) -->
+                <g class="pf-thumb-fast">
+                  <path d="M 96 122 L 84 152 L 101 172" fill="none" stroke="#A78BFA" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 96 122 L 84 152 L 101 172" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="84" cy="152" r="3.6" fill="#334155" stroke="#A78BFA" stroke-width="1.1"/>
+                  <circle class="pf-pulse-ring" cx="103" cy="172" r="6.5" fill="none" stroke="#C4B5FD" stroke-width="1.6"/>
+                  <circle cx="103" cy="172" r="4.8" fill="#C4B5FD" filter="url(#pf-glow-v)"/>
+                </g>
+
+                <!-- 4-Finger Enclosure (origin 152, 122) -->
+                <g class="pf-fingers-fast">
+                  <path d="M 152 122 L 164 152 L 147 181" fill="none" stroke="#6366F1" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 152 122 L 164 152 L 147 181" fill="none" stroke="#1E293B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="164" cy="152" r="3.8" fill="#334155" stroke="#818CF8" stroke-width="1.1"/>
+                  <circle class="pf-pulse-ring" cx="145" cy="169" r="6.8" fill="none" stroke="#818CF8" stroke-width="1.4"/>
+                  <circle cx="145" cy="155" r="3.1" fill="#818CF8"/>
+                  <circle cx="145" cy="164" r="3.1" fill="#818CF8"/>
+                  <circle cx="145" cy="173" r="3.1" fill="#818CF8"/>
+                  <circle cx="145" cy="182" r="2.9" fill="#818CF8"/>
+                </g>
+              </g>
+
+              <g class="pf-lift-cue">
+                <path d="M 62 184 L 62 158 M 57 165 L 62 158 L 67 165" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Live Force Readout Badges -->
+              <rect x="200" y="108" width="100" height="44" rx="10" fill="rgba(139,92,246,.20)" stroke="#A78BFA" stroke-width="1.1"/>
+              <text x="212" y="124" font-size="8.8" font-weight="700" fill="#C4B5FD" font-family="JetBrains Mono, monospace">${s.thLbl}</text>
+              <text x="212" y="143" font-size="13.5" font-weight="700" fill="#F5F3FF" font-family="JetBrains Mono, monospace">2.1 N ✓</text>
+
+              <rect x="200" y="160" width="100" height="44" rx="10" fill="rgba(129,140,248,.16)" stroke="#6366F1" stroke-width="1.1"/>
+              <text x="212" y="176" font-size="8.8" font-weight="700" fill="#A5B4FC" font-family="JetBrains Mono, monospace">${s.ffLbl}</text>
+              <text x="212" y="195" font-size="13.5" font-weight="700" fill="#EEF2FF" font-family="JetBrains Mono, monospace">4.8 N ✓</text>
+            </g>
+
+            <!-- Bottom Status Pill inside Obsidian Console -->
+            <rect x="34" y="238" width="266" height="32" rx="10" fill="rgba(124,58,237,.32)" stroke="#A78BFA" stroke-width="1.1"/>
+            <text x="167" y="258" text-anchor="middle" font-size="10.8" font-weight="700" fill="#EDE9FE" font-family="Inter, sans-serif">${s.camFoot}</text>
+
+            <!-- CONNECTOR 1 -> 2 -->
+            <path d="M 316 152 L 350 152" fill="none" stroke="#EDE9FE" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 316 152 L 350 152" fill="none" stroke="url(#pf-grad-v)" stroke-width="2.6" stroke-linecap="round" class="pf-dash"/>
+            <polygon points="353,152 344,146.5 344,157.5" fill="#7C3AED"/>
+            <circle r="4.6" fill="#7C3AED" filter="url(#pf-glow-v)">
+              <animateMotion dur="1.1s" repeatCount="indefinite" path="M 318 152 L 348 152"/>
+            </circle>
+
+            <!-- CENTER: Deterministic 7-Rule Pre-Lift Gate -->
+            <rect x="354" y="16" width="266" height="272" rx="18" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+            <text x="372" y="42" font-size="14.5" font-weight="700" fill="#0F172A" font-family="Space Grotesk, sans-serif">${s.gateH}</text>
+            <text x="372" y="61" font-size="10.5" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.gateS}</text>
+
+            ${[
+              { y: 80, txt: s.r1, cls: "pf-chk-1" },
+              { y: 118, txt: s.r2, cls: "pf-chk-2" },
+              { y: 156, txt: s.r3, cls: "pf-chk-3" },
+              { y: 194, txt: s.r4, cls: "pf-chk-4" }
+            ].map((row) => `
+              <rect x="368" y="${row.y}" width="238" height="30" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+              <g class="${row.cls}">
+                <circle cx="385" cy="${row.y + 15}" r="8.5" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.1"/>
+                <path d="M 381 ${row.y + 15} L 384 ${row.y + 18} L 390 ${row.y + 11.5}" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <text x="401" y="${row.y + 18.8}" font-size="10.4" font-weight="600" fill="#1E293B" font-family="Inter, sans-serif">${row.txt}</text>
+            `).join("")}
+
+            <rect x="368" y="238" width="238" height="32" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.1"/>
+            <text x="487" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#5B21B6" font-family="JetBrains Mono, Inter, sans-serif">${s.gateDec}</text>
+
+            <!-- BRANCHING RAILS TO RIGHT -->
+            <path d="M 620 112 C 640 112, 640 92, 660 92" fill="none" stroke="#EDE9FE" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M 620 112 C 640 112, 640 92, 660 92" fill="none" stroke="url(#pf-grad-v)" stroke-width="2.8" stroke-linecap="round" class="pf-dash"/>
+            <polygon points="663,92 654,86.5 654,97.5" fill="#7C3AED"/>
+            <circle r="5" fill="#7C3AED" filter="url(#pf-glow-v)">
+              <animateMotion dur="1.05s" repeatCount="indefinite" path="M 622 112 C 640 112, 640 92, 659 92"/>
+            </circle>
+
+            <!-- Subtle inactive anomaly branch cue (clean 2-line stack in gap) -->
+            <path d="M 620 210 C 640 210, 640 230, 660 230" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="642" y="248" text-anchor="middle" font-size="8.6" font-weight="700" fill="#94A3B8" font-family="JetBrains Mono, sans-serif">14.6%</text>
+            <text x="642" y="260" text-anchor="middle" font-size="8.6" font-weight="700" fill="#94A3B8" font-family="JetBrains Mono, sans-serif">→ L3</text>
+
+            <!-- RIGHT TOP: 85.4% Fast Path Hero Card -->
+            <rect x="664" y="16" width="278" height="148" rx="18" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2"/>
+            <text x="684" y="53" font-size="30" font-weight="700" fill="#5B21B6" font-family="Space Grotesk, sans-serif">85.4%</text>
+            <text x="684" y="76" font-size="15" font-weight="700" fill="#0F172A" font-family="Space Grotesk, sans-serif">${s.fastH}</text>
+            <text x="684" y="96" font-size="11" font-weight="600" fill="#4338CA" font-family="Inter, sans-serif">${s.fastSub}</text>
+
+            <!-- Animated Rising Lift Icon -->
+            <g transform="translate(874, 30)">
+              <rect x="0" y="0" width="50" height="66" rx="13" fill="#EDE9FE"/>
+              <line x1="12" y1="54" x2="38" y2="54" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round"/>
+              <g class="pf-lift-anim">
+                <rect x="15" y="25" width="20" height="19" rx="5" fill="#7C3AED"/>
+                <path d="M 25 20 L 25 9 M 20 14 L 25 9 L 30 14" fill="none" stroke="#5B21B6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+
+            <rect x="684" y="114" width="240" height="32" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1"/>
+            <text x="804" y="134" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569" font-family="Inter, sans-serif">${s.fastPill}</text>
+
+            <!-- RIGHT BOTTOM: Anti-Over-Intervention Proof Card -->
+            <rect x="664" y="176" width="278" height="112" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+            <text x="682" y="199" font-size="11" font-weight="700" fill="#334155" font-family="Inter, sans-serif">${s.cmpH}</text>
+
+            <text x="682" y="222" font-size="10.2" font-weight="700" fill="#5B21B6" font-family="Inter, sans-serif">${s.cmp1}</text>
+            <text x="924" y="222" text-anchor="end" font-size="10.2" font-weight="700" fill="#5B21B6" font-family="JetBrains Mono, Inter, sans-serif">${s.cmp1r}</text>
+            <rect x="682" y="228" width="242" height="9" rx="4.5" fill="#EDE9FE"/>
+            <rect x="682" y="228" width="10" height="9" rx="4.5" fill="#7C3AED"/>
+
+            <text x="682" y="256" font-size="10.2" font-weight="600" fill="#64748B" font-family="Inter, sans-serif">${s.cmp2}</text>
+            <text x="924" y="256" text-anchor="end" font-size="10.2" font-weight="600" fill="#C2410C" font-family="JetBrains Mono, Inter, sans-serif">${s.cmp2r}</text>
+            <rect x="682" y="262" width="242" height="9" rx="4.5" fill="#FFEDD5"/>
+            <rect class="pf-bar-grow" x="682" y="262" width="142" height="9" rx="4.5" fill="#EA580C"/>
+          </g>
+        `;
+      } else {
+        // ====================================================================
+        // SCENE L3 (960x304): SAFETY-ORDERED CONSENSUS & ASYMMETRIC SYNTHESIS (HOW)
+        // ====================================================================
+        const s = zh
+          ? {
+              alH: "异常捕获 · 拦截提拉",
+              thLbl: "拇指 (1)", ffLbl: "四指 (4)",
+              alFoot: "14.6% 真实异常 · 立即唤醒 L3",
+              wake: "唤醒 L3",
+              vetoH: "安全优先序一票否决",
+              vetoS: "更保守的安全动作永远占优",
+              fVoteK: "四指 LLM 投票", fVoteV: "复夹 Reclamp",
+              tVoteK: "拇指 LLM 投票", tVoteV: "重定位 Repos.",
+              v1: "中止", v2: "重定位 ✓", v3: "复夹", v4: "提拉",
+              vetoNoteH: "单边安全否决权",
+              vetoNoteS: "任一角色均可阻断危险强提 · 0 次危险提拉",
+              asymH: "非对称跨角色合成",
+              asymS: "四指触觉线索驱动拇指腕部重定位",
+              cueH: "四指方向线索", cueS: "Δ径向 · Δ深度",
+              ownH: "拇指 SE(3)", ownS: "腕部姿态主导",
+              trH: "信赖域安全投影", trS: "有界局部修正",
+              trBadge: "67.4% 异常成功恢复 ✓",
+              retryTxt: "至多 1 次有界重定位 → 返回 L2 零大模型确定性复核"
+            }
+          : {
+              alH: "Anomaly Caught Pre-Lift",
+              thLbl: "THUMB (1)", ffLbl: "4-FING (4)",
+              alFoot: "14.6% Real Anomaly · Lift Halted!",
+              wake: "Wake L3",
+              vetoH: "Safety-Ordered Consensus",
+              vetoS: "Most Conservative Vote Always Wins",
+              fVoteK: "4-Finger LLM", fVoteV: "Reclamp",
+              tVoteK: "Thumb LLM", tVoteV: "Reposition",
+              v1: "Abort", v2: "Repos. ✓", v3: "Clamp", v4: "Lift",
+              vetoNoteH: "Unilateral Safety Veto",
+              vetoNoteS: "Either agent blocks unsafe lift · 0 unsafe lifts",
+              asymH: "Asymmetric Synthesis",
+              asymS: "4-Finger Load Cue Guides Thumb Wrist",
+              cueH: "4-Finger Cue", cueS: "Δradial · Δdepth",
+              ownH: "Thumb SE(3)", ownS: "Wrist Authority",
+              trH: "Trust-Region Pose", trS: "Safe Local Projection",
+              trBadge: "67.4% Anomalies Repaired ✓",
+              retryTxt: "Retry ≤ 1 Bounded Attempt → Return to L2 Zero-LLM Deterministic Re-Check"
+            };
+
+        scene = `
+          <g class="pf-scene-root">
+            <!-- LEFT: Dark Obsidian Anomaly Alert Console -->
+            <rect x="18" y="14" width="262" height="244" rx="18" fill="#0F172A" stroke="#EA580C" stroke-width="2"/>
+            <text x="34" y="39" font-size="12.8" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk, sans-serif">${s.alH}</text>
+
+            <!-- Slipping Hand + Tilting Can centered at cx = 108, tabletop y = 194 -->
+            <g>
+              <line x1="54" y1="194" x2="162" y2="194" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <ellipse cx="108" cy="194" rx="20" ry="3.5" fill="#020617" opacity="0.65"/>
+
+              <g class="pf-can-slip">
+                <rect x="92" y="144" width="32" height="49" rx="4.5" fill="url(#pf-can-grad)" stroke="#94A3B8" stroke-width="1.1"/>
+                <rect x="93" y="158" width="30" height="17" fill="rgba(251,146,60,.40)"/>
+                <ellipse cx="108" cy="146" rx="16" ry="4" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.9"/>
+              </g>
+
+              <g class="pf-hand-repair">
+                <rect x="98" y="99" width="20" height="11" rx="3.5" fill="#1E293B" stroke="#475569" stroke-width="1.1"/>
+                <rect x="79" y="107" width="58" height="16" rx="7.5" fill="#1E293B" stroke="#64748B" stroke-width="1.2"/>
+                <text x="108" y="118" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FDBA74" font-family="JetBrains Mono, monospace">T / 4F</text>
+
+                <!-- Slipping Thumb (origin 82, 118) -->
+                <g class="pf-thumb-slip">
+                  <path d="M 82 118 L 71 146 L 87 164" fill="none" stroke="#FB923C" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 82 118 L 71 146 L 87 164" fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="71" cy="146" r="3.2" fill="#334155" stroke="#FB923C" stroke-width="1"/>
+                  <circle class="pf-pulse-warn" cx="89" cy="164" r="6.2" fill="none" stroke="#FB923C" stroke-width="2"/>
+                  <circle cx="89" cy="164" r="4.5" fill="#FB923C" filter="url(#pf-glow-a)"/>
+                </g>
+
+                <!-- 4-Finger Holding (origin 134, 118) -->
+                <g class="pf-fingers-rep">
+                  <path d="M 134 118 L 145 146 L 130 173" fill="none" stroke="#6366F1" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 134 118 L 145 146 L 130 173" fill="none" stroke="#1E293B" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="145" cy="146" r="3.4" fill="#334155" stroke="#818CF8" stroke-width="1"/>
+                  <circle cx="128" cy="150" r="2.8" fill="#818CF8"/>
+                  <circle cx="128" cy="158" r="2.8" fill="#818CF8"/>
+                  <circle cx="128" cy="166" r="2.8" fill="#818CF8"/>
+                  <circle cx="128" cy="174" r="2.6" fill="#818CF8"/>
+                </g>
+              </g>
+
+              <g class="pf-alert-blink">
+                <circle cx="52" cy="166" r="9.5" fill="#EA580C"/>
+                <text x="52" y="170.5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="Inter, sans-serif">!</text>
+              </g>
+
+              <rect x="174" y="106" width="94" height="40" rx="9" fill="rgba(234,88,12,.25)" stroke="#FB923C" stroke-width="1.1"/>
+              <text x="184" y="121" font-size="8.4" font-weight="700" fill="#FDBA74" font-family="JetBrains Mono, monospace">${s.thLbl}</text>
+              <text x="184" y="138" font-size="12.8" font-weight="700" fill="#FFEDD5" font-family="JetBrains Mono, monospace">0.1 N !</text>
+
+              <rect x="174" y="153" width="94" height="40" rx="9" fill="rgba(129,140,248,.16)" stroke="#6366F1" stroke-width="1.1"/>
+              <text x="184" y="168" font-size="8.4" font-weight="700" fill="#A5B4FC" font-family="JetBrains Mono, monospace">${s.ffLbl}</text>
+              <text x="184" y="185" font-size="12.8" font-weight="700" fill="#EEF2FF" font-family="JetBrains Mono, monospace">4.8 N ✓</text>
+            </g>
+
+            <rect x="30" y="213" width="238" height="30" rx="9" fill="rgba(234,88,12,.30)" stroke="#FB923C" stroke-width="1.1"/>
+            <text x="149" y="232" text-anchor="middle" font-size="10.4" font-weight="700" fill="#FFEDD5" font-family="Inter, sans-serif">${s.alFoot}</text>
+
+            <!-- CONNECTOR 1 -> 2 (Wake L3) -->
+            <path d="M 280 132 L 323 132" fill="none" stroke="#FFEDD5" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 280 132 L 323 132" fill="none" stroke="url(#pf-grad-a)" stroke-width="2.5" stroke-linecap="round" class="pf-dash"/>
+            <polygon points="326,132 317,126.5 317,137.5" fill="#DC2626"/>
+            <text x="302" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="#DC2626" font-family="Inter, sans-serif">${s.wake}</text>
+            <circle r="4.5" fill="#EA580C" filter="url(#pf-glow-a)">
+              <animateMotion dur="1.0s" repeatCount="indefinite" path="M 282 132 L 321 132"/>
+            </circle>
+
+            <!-- CENTER: Safety-Ordered Unilateral Veto -->
+            <rect x="328" y="14" width="298" height="244" rx="18" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.6"/>
+            <text x="344" y="40" font-size="14" font-weight="700" fill="#991B1B" font-family="Space Grotesk, sans-serif">${s.vetoH}</text>
+            <text x="344" y="57" font-size="10.2" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.vetoS}</text>
+
+            <!-- Parallel Agent Votes -->
+            <rect x="344" y="68" width="126" height="44" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.1"/>
+            <text x="407" y="85" text-anchor="middle" font-size="9.4" font-weight="600" fill="#4338CA" font-family="Inter, sans-serif">${s.fVoteK}</text>
+            <text x="407" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81" font-family="Space Grotesk, sans-serif">${s.fVoteV}</text>
+
+            <rect x="484" y="68" width="126" height="44" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+            <text x="547" y="85" text-anchor="middle" font-size="9.4" font-weight="600" fill="#C2410C" font-family="Inter, sans-serif">${s.tVoteK}</text>
+            <text x="547" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${s.tVoteV}</text>
+
+            <!-- Merge Arrows into Priority Ladder -->
+            <path d="M 407 112 L 407 123 L 446 123 L 446 134" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+            <path d="M 547 112 L 547 123 L 446 123 L 446 134" fill="none" stroke="#EA580C" stroke-width="2.1"/>
+            <polygon points="446,137 441,129 451,129" fill="#EA580C"/>
+
+            <!-- 4-Tier Safety Priority Ladder -->
+            <g>
+              <rect x="342" y="140" width="53" height="30" rx="8" fill="#FEE2E2" stroke="#F87171" stroke-width="1.1"/>
+              <text x="368.5" y="159" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991B1B" font-family="Inter, sans-serif">${s.v1}</text>
+              <text x="402.5" y="159.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626" font-family="JetBrains Mono, monospace">&gt;</text>
+
+              <g class="pf-veto-win">
+                <rect x="410" y="139" width="72" height="32" rx="8.5" fill="#EA580C" stroke="#C2410C" stroke-width="1.4"/>
+                <text x="446" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF" font-family="Inter, sans-serif">${s.v2}</text>
+              </g>
+              <text x="489.5" y="159.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626" font-family="JetBrains Mono, monospace">&gt;</text>
+
+              <rect x="497" y="140" width="55" height="30" rx="8" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.1"/>
+              <text x="524.5" y="159" text-anchor="middle" font-size="10.2" font-weight="700" fill="#3730A3" font-family="Inter, sans-serif">${s.v3}</text>
+              <text x="559.5" y="159.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626" font-family="JetBrains Mono, monospace">&gt;</text>
+
+              <rect x="567" y="140" width="45" height="30" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.1"/>
+              <text x="589.5" y="159" text-anchor="middle" font-size="10.2" font-weight="700" fill="#065F46" font-family="Inter, sans-serif">${s.v4}</text>
+            </g>
+
+            <!-- Veto Callout Box -->
+            <rect x="344" y="186" width="266" height="56" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.1"/>
+            <text x="477" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B" font-family="Space Grotesk, sans-serif">${s.vetoNoteH}</text>
+            <text x="477" y="228" text-anchor="middle" font-size="9.8" font-weight="500" fill="#7F1D1D" font-family="Inter, sans-serif">${s.vetoNoteS}</text>
+
+            <!-- CONNECTOR 2 -> 3 -->
+            <path d="M 626 132 L 654 132" fill="none" stroke="#FFEDD5" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 626 132 L 654 132" fill="none" stroke="url(#pf-grad-a)" stroke-width="2.5" stroke-linecap="round" class="pf-dash"/>
+            <polygon points="657,132 648,126.5 648,137.5" fill="#EA580C"/>
+            <circle r="4.3" fill="#EA580C" filter="url(#pf-glow-a)">
+              <animateMotion dur="1.0s" begin="0.3s" repeatCount="indefinite" path="M 628 132 L 652 132"/>
+            </circle>
+
+            <!-- RIGHT: Asymmetric Cross-Role Synthesis (F Cue -> T Trust-Region Pose) -->
+            <rect x="658" y="14" width="284" height="244" rx="18" fill="#FFFBF8" stroke="#FDBA74" stroke-width="1.6"/>
+            <text x="676" y="40" font-size="14" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${s.asymH}</text>
+            <text x="676" y="57" font-size="10.2" font-weight="500" fill="#64748B" font-family="Inter, sans-serif">${s.asymS}</text>
+
+            <!-- F Cue -> T Pose Flow -->
+            <rect x="674" y="68" width="106" height="50" rx="11" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
+            <text x="727" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81" font-family="Space Grotesk, sans-serif">${s.cueH}</text>
+            <text x="727" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4F46E5" font-family="JetBrains Mono, Inter, sans-serif">${s.cueS}</text>
+
+            <path d="M 780 93 L 816 93" fill="none" stroke="#EA580C" stroke-width="2.2" class="pf-dash"/>
+            <polygon points="819,93 811,88 811,98" fill="#EA580C"/>
+            <circle r="4" fill="#4F46E5" filter="url(#pf-glow-b)">
+              <animateMotion dur="1.15s" repeatCount="indefinite" path="M 782 93 L 814 93"/>
+            </circle>
+
+            <rect x="820" y="68" width="106" height="50" rx="11" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+            <text x="873" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${s.ownH}</text>
+            <text x="873" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#C2410C" font-family="Inter, sans-serif">${s.ownS}</text>
+
+            <!-- Large Trust-Region Projection Box -->
+            <rect x="674" y="132" width="252" height="110" rx="14" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.2"/>
+            <g transform="translate(722, 187)">
+              <circle cx="0" cy="0" r="33" fill="rgba(251,146,60,.12)" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5 3" class="pf-trust-ring"/>
+              <circle cx="0" cy="0" r="19" fill="rgba(251,146,60,.10)" stroke="#FDBA74" stroke-width="1"/>
+              <circle cx="-13" cy="11" r="4" fill="#94A3B8"/>
+              <path d="M -10 8 L 11 -9" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/>
+              <polygon points="15,-12 7,-11 12,-5" fill="#EA580C"/>
+              <circle cx="15" cy="-12" r="4.5" fill="#EA580C" filter="url(#pf-glow-a)"/>
+            </g>
+            <text x="843" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A3412" font-family="Space Grotesk, sans-serif">${s.trH}</text>
+            <text x="843" y="185" text-anchor="middle" font-size="10.2" font-weight="500" fill="#C2410C" font-family="Inter, sans-serif">${s.trS}</text>
+            <rect x="766" y="201" width="154" height="26" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+            <text x="843" y="218" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D" font-family="Inter, sans-serif">${s.trBadge}</text>
+
+            <!-- BOTTOM FULL-SPAN ANIMATED RETURN LOOP: L3 -> L2 -->
+            <path d="M 800 258 C 800 292, 149 292, 149 263" fill="none" stroke="#EA580C" stroke-width="2.5" class="pf-dash-slow"/>
+            <polygon points="149,258 143.5,268 154.5,268" fill="#EA580C"/>
+            <circle r="4.8" fill="#EA580C" filter="url(#pf-glow-a)">
+              <animateMotion dur="1.9s" repeatCount="indefinite" path="M 800 258 C 800 292, 149 292, 149 263"/>
+            </circle>
+            <circle r="3.2" fill="#FDBA74">
+              <animateMotion dur="1.9s" begin="0.95s" repeatCount="indefinite" path="M 800 258 C 800 292, 149 292, 149 263"/>
+            </circle>
+            <rect x="264" y="274" width="432" height="24" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+            <text x="480" y="289.5" text-anchor="middle" font-size="10.4" font-weight="700" fill="#C2410C" font-family="Inter, sans-serif">${s.retryTxt}</text>
+          </g>
+        `;
+      }
+
+      svg.innerHTML = defs + scene;
     }
 
     function schedule() {
@@ -2805,7 +2968,7 @@
         const idx = ORDER.indexOf(mode);
         mode = ORDER[(idx + 1) % ORDER.length];
         render();
-      }, 5400);
+      }, 6000);
     }
 
     tabs.forEach((btn) => {

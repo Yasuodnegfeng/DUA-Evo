@@ -1118,6 +1118,129 @@ section.hero-cinema {
 }
 .sec.mist { background: var(--mist); }
 .sec.white { background: var(--bg); }
+.sec.sec-overview { padding-top: 52px; }
+
+/* Permanent Academic Paper Header (Always Visible Right Below Opening Video) */
+.paper-head {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 48px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ph-eyebrow {
+  font: 600 11.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.ph-title {
+  font: 700 clamp(2.25rem, 4.1vw, 3.35rem)/1.12 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.ph-sub {
+  display: block;
+  margin-top: 8px;
+  font: 500 clamp(1.12rem, 1.9vw, 1.48rem)/1.34 var(--sans);
+  letter-spacing: -0.014em;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.ph-authors {
+  font: 500 clamp(0.98rem, 1.28vw, 1.12rem)/1.75 var(--sans);
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 20px;
+}
+.ph-authors span { white-space: nowrap; }
+.ph-authors sup { color: var(--teal); font-weight: 700; margin-left: 2px; font-size: 0.72em; }
+.ph-affil {
+  font: 400 clamp(0.88rem, 1.05vw, 0.97rem)/1.55 var(--sans);
+  color: var(--text);
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.ph-affil sup { color: var(--teal); font-weight: 700; margin-right: 3px; font-size: 0.75em; }
+.ph-notes {
+  font: 400 0.85rem/1.4 var(--sans);
+  color: var(--mute);
+  margin-top: 6px;
+}
+.ph-notes sup { color: var(--mute); margin-right: 1px; }
+.ph-buttons {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-ph {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9.5px 20px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font: 500 14.5px/1 var(--sans);
+  transition: transform .16s var(--ease), background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.btn-ph:hover {
+  background: var(--mist);
+  border-color: var(--ink);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px -10px rgba(11, 17, 23, .22);
+}
+.btn-ph.primary {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.btn-ph.primary:hover {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+}
+.btn-ph.disabled-soon,
+.btn-ph.disabled-soon:hover {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #64748B;
+  transform: none;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+.btn-ph svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+@media (max-width: 640px) {
+  .paper-head { margin-bottom: 34px; padding-bottom: 26px; }
+}
 
 .sec-head {
   display: flex;
@@ -2438,122 +2561,154 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
   gap: 12px;
   flex-wrap: wrap;
 }
-.proto-title b { font: 600 17px/1.25 var(--display); color: var(--ink); letter-spacing: -.01em; }
+.proto-title { display: flex; flex-direction: column; gap: 3px; }
+.proto-title b { font: 700 18px/1.25 var(--display); color: var(--ink); letter-spacing: -.015em; }
+.proto-title small { font: 400 13.2px/1.4 var(--sans); color: var(--mute); }
 .proto-ctrls {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
-.proto-tabs {
-  display: inline-flex;
-  background: var(--mist);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 3px;
-  gap: 3px;
-}
-.proto-tab {
+.proto-auto {
   appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
   font: 600 12px/1 var(--sans);
-  padding: 7px 14px;
+  padding: 8px 14px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all .2s var(--ease);
+  transition: border-color .16s, color .16s, background .16s;
 }
-.proto-tab[aria-selected="true"][data-pmode="l1"] {
-  background: linear-gradient(135deg, #2563EB, #4F46E5);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px -4px rgba(37, 99, 235, .45);
+.proto-auto:hover { border-color: var(--teal); color: var(--teal-deep); background: var(--teal-soft); }
+
+/* Interactive Full-Width Horizontal L1 -> L2 <-> L3 Pipeline Stepper */
+.proto-stepper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
 }
-.proto-tab[aria-selected="true"][data-pmode="l2"] {
-  background: linear-gradient(135deg, #7C3AED, #4F46E5);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px -4px rgba(124, 58, 237, .45);
-}
-.proto-tab[aria-selected="true"][data-pmode="l3"] {
-  background: linear-gradient(135deg, #EA580C, #DC2626);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px -4px rgba(220, 38, 38, .42);
-}
-.proto-tab {
+.proto-step {
+  appearance: none;
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 11px 14px 13px;
+  border-radius: 14px;
+  background: var(--mist);
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+  transition: all .22s var(--ease);
 }
-.proto-tab[aria-selected="true"]::after {
+.proto-step:hover { border-color: var(--line-strong); background: #FFFFFF; transform: translateY(-1px); }
+.proto-step[aria-selected="true"][data-pmode="l1"] {
+  background: #F5F8FF;
+  border-color: #4F46E5;
+  box-shadow: 0 10px 24px -18px rgba(79, 70, 229, .55);
+}
+.proto-step[aria-selected="true"][data-pmode="l2"] {
+  background: #F6F3FF;
+  border-color: #7C3AED;
+  box-shadow: 0 10px 24px -18px rgba(124, 58, 237, .55);
+}
+.proto-step[aria-selected="true"][data-pmode="l3"] {
+  background: #FFF7F4;
+  border-color: #EA580C;
+  box-shadow: 0 10px 24px -18px rgba(234, 88, 12, .52);
+}
+.proto-step[aria-selected="true"]::after {
   content: "";
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: 2.5px;
-  height: 2px;
+  bottom: 3px;
+  height: 2.5px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, .75);
   transform-origin: left center;
-  animation: protoTabProg 5.4s linear infinite;
+  animation: protoTabProg 6.0s linear infinite;
 }
-.proto-shell.is-paused .proto-tab[aria-selected="true"]::after {
+.proto-step[aria-selected="true"][data-pmode="l1"]::after { background: #4F46E5; }
+.proto-step[aria-selected="true"][data-pmode="l2"]::after { background: #7C3AED; }
+.proto-step[aria-selected="true"][data-pmode="l3"]::after { background: #EA580C; }
+.proto-shell.is-paused .proto-step[aria-selected="true"]::after {
   animation-play-state: paused;
 }
 @keyframes protoTabProg {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-.proto-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 9px 14px;
-  border-radius: 12px;
-  background: var(--mist);
-  border: 1px solid var(--line);
-  font: 500 13px/1.45 var(--sans);
-  color: var(--ink-2);
-  transition: border-color .25s ease, background .25s ease;
+.ps-badge {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font: 700 12px/1 var(--mono);
+  transition: all .2s ease;
 }
-.proto-caption[data-layer="l1"] { background: #F4F7FF; border-color: #C7D2FE; }
-.proto-caption[data-layer="l2"] { background: #F6F3FF; border-color: #DDD6FE; }
-.proto-caption[data-layer="l3"] { background: #FFF7F4; border-color: #FECACA; }
-.proto-cap-pill {
-  font: 700 10.8px/1 var(--mono);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 999px;
+.ps-badge.l1 { background: #E0E7FF; color: #3730A3; border: 1px solid #C7D2FE; }
+.ps-badge.l2 { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+.ps-badge.l3 { background: #FFEDD5; color: #C2410C; border: 1px solid #FED7AA; }
+.proto-step[aria-selected="true"] .ps-badge.l1 { background: #4F46E5; color: #FFFFFF; border-color: #4F46E5; }
+.proto-step[aria-selected="true"] .ps-badge.l2 { background: #7C3AED; color: #FFFFFF; border-color: #7C3AED; }
+.proto-step[aria-selected="true"] .ps-badge.l3 { background: #EA580C; color: #FFFFFF; border-color: #EA580C; }
+.ps-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ps-txt b { font: 700 13.5px/1.2 var(--display); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-txt small { font: 500 11.8px/1.25 var(--sans); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.proto-flow-conn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 2px;
+  user-select: none;
+}
+.proto-flow-conn em {
+  font: 600 10px/1 var(--mono);
+  font-style: normal;
+  color: var(--mute);
   white-space: nowrap;
 }
-.proto-caption[data-layer="l1"] .proto-cap-pill { background: #E0E7FF; color: #3730A3; }
-.proto-caption[data-layer="l2"] .proto-cap-pill { background: #EDE9FE; color: #5B21B6; }
-.proto-caption[data-layer="l3"] .proto-cap-pill { background: #FEE2E2; color: #B91C1C; }
-.proto-auto {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--text);
-  font: 600 11.5px/1 var(--sans);
-  padding: 7px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: border-color .16s, color .16s;
+.proto-flow-conn .pfc-arr {
+  font: 700 14px/1 var(--mono);
+  color: #94A3B8;
+  transition: color .2s ease, transform .2s ease;
 }
-.proto-auto:hover { border-color: var(--teal-border); color: var(--teal-deep); }
+.proto-flow-conn.lit .pfc-arr { color: var(--teal); transform: translateX(2px); }
+.proto-flow-conn.lit-am .pfc-arr { color: var(--amber); }
+.proto-flow-conn.lit em { color: var(--teal-deep); }
+.proto-flow-conn.lit-am em { color: var(--amber); }
+
+@media (max-width: 920px) {
+  .proto-stepper { grid-template-columns: minmax(0, 1fr); }
+  .proto-flow-conn { display: none; }
+}
 
 .proto-stage {
   background: linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 100%);
   border: 1px solid var(--mist-2);
   border-radius: 16px;
-  padding: 12px 14px 8px;
+  padding: 10px 12px;
   overflow: hidden;
 }
 .proto-stage svg {
   width: 100%;
   height: auto;
   display: block;
+}
+@keyframes protoSceneIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pf-scene-root {
+  animation: protoSceneIn .32s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 /* Continuous 60fps tactile equalizer, lift motion, spin & flow animations */
@@ -2661,13 +2816,13 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
 }
 .pf-grasp-lift   { animation: pfGraspLift 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
 .pf-grasp-shadow { transform-box: fill-box; transform-origin: center; animation: pfGraspShadow 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
-.pf-thumb-fast   { transform-box: view-box; transform-origin: 424px 110px; animation: pfThumbFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
-.pf-fingers-fast { transform-box: view-box; transform-origin: 472px 110px; animation: pfFingersFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
+.pf-thumb-fast   { transform-box: view-box; transform-origin: 96px 122px; animation: pfThumbFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
+.pf-fingers-fast { transform-box: view-box; transform-origin: 152px 122px; animation: pfFingersFast 3.0s cubic-bezier(.4, 0, .2, 1) infinite; }
 .pf-lift-cue     { animation: pfLiftCue 3.0s ease-in-out infinite; }
 .pf-hand-repair  { animation: pfHandRepair 2.8s ease-in-out infinite; }
-.pf-can-slip     { transform-box: view-box; transform-origin: 448px 176px; animation: pfCanSlip 2.8s ease-in-out infinite; }
-.pf-thumb-slip   { transform-box: view-box; transform-origin: 424px 110px; animation: pfThumbSlip 2.8s ease-in-out infinite; }
-.pf-fingers-rep  { transform-box: view-box; transform-origin: 472px 110px; animation: pfFingersFast 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
+.pf-can-slip     { transform-box: view-box; transform-origin: 108px 194px; animation: pfCanSlip 2.8s ease-in-out infinite; }
+.pf-thumb-slip   { transform-box: view-box; transform-origin: 82px 118px; animation: pfThumbSlip 2.8s ease-in-out infinite; }
+.pf-fingers-rep  { transform-box: view-box; transform-origin: 134px 118px; animation: pfFingersFast 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
 .pf-pulse-ring   { transform-box: fill-box; transform-origin: center; animation: pfPulseRing 1.5s ease-out infinite; }
 .pf-pulse-warn   { transform-box: fill-box; transform-origin: center; animation: pfPulseRing .95s ease-out infinite; }
 .pf-alert-blink  { transform-box: fill-box; transform-origin: center; animation: pfAlertBlink .85s ease-in-out infinite; }
@@ -2675,6 +2830,19 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
 .pf-trust-ring   { transform-box: fill-box; transform-origin: center; animation: pfTrustRing 2.1s ease-in-out infinite; }
 .pf-iso-pulse    { animation: pfIsolatePulse 1.8s ease-in-out infinite; }
 .pf-soft-float   { animation: pfSoftFloat 2.4s ease-in-out infinite; }
+@keyframes pfBarSlide {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.pf-bar-grow { transform-box: fill-box; transform-origin: left center; animation: pfBarSlide .85s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes pfCheckPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+.pf-chk-1 { transform-box: fill-box; transform-origin: center; animation: pfCheckPop 2.4s ease-in-out 0.0s infinite; }
+.pf-chk-2 { transform-box: fill-box; transform-origin: center; animation: pfCheckPop 2.4s ease-in-out 0.45s infinite; }
+.pf-chk-3 { transform-box: fill-box; transform-origin: center; animation: pfCheckPop 2.4s ease-in-out 0.90s infinite; }
+.pf-chk-4 { transform-box: fill-box; transform-origin: center; animation: pfCheckPop 2.4s ease-in-out 1.35s infinite; }
 
 /* Ultra-clean minimalist 3-stat footer strip synced 1-to-1 with L1 / L2 / L3 */
 .proto-stats {
@@ -3100,10 +3268,47 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
 
 
   <!-- ========================================================================
-       01 · CORE INSIGHT + PAPER FIGURE 1
+       01 · PERMANENT ACADEMIC PAPER HEADER + CORE INSIGHT + PAPER FIGURE 1
        ======================================================================== -->
-  <section class="sec white" id="overview">
+  <section class="sec white sec-overview" id="overview">
     <div class="container">
+      <!-- Permanent Academic Header (Always Visible Right Below Opening Video) -->
+      <div class="paper-head" id="paper-head">
+        <div class="ph-eyebrow" id="ph-eyebrow">DUA-Evo · 1 + 4 Tactile Multi-Agent · Zero Weight Updates</div>
+        <h2 class="ph-title">
+          DUA-Evo
+          <span class="ph-sub" id="ph-sub">When Hand Structure Shapes Agent Organization and Skill Evolution</span>
+        </h2>
+        <div class="ph-authors" id="ph-authors">
+          <span>Leyan Zhou<sup>1</sup></span>
+          <span>Sen Wang<sup>1,†</sup></span>
+          <span>Liwei Zhu<sup>1</sup></span>
+          <span>Pengkai Wang<sup>1</sup></span>
+          <span>Shuyuan Deng<sup>2</sup></span>
+          <span>Jie Wang<sup>2</sup></span>
+          <span>Sanping Zhou<sup>1,‡</sup></span>
+        </div>
+        <div class="ph-affil" id="ph-affil">
+          <span><sup>1</sup>Institute of Artificial Intelligence and Robotics, Xi'an Jiaotong University</span>
+          <span><sup>2</sup>University of Science and Technology of China</span>
+        </div>
+        <div class="ph-notes" id="ph-notes"><sup>†</sup>Project leader &nbsp;·&nbsp; <sup>‡</sup>Corresponding author</div>
+        <div class="ph-buttons">
+          <a class="btn-ph primary" id="ph-btn-paper" href="assets/DUA-Evo_paper.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Paper</span>
+          </a>
+          <span class="btn-ph disabled-soon" id="ph-btn-code" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>Code (Coming Soon)</span>
+          </span>
+          <a class="btn-ph" id="ph-btn-bib" href="#bibtex">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10M7 12h10M7 17h6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+
       <div class="sec-head">
         <span class="sec-tag" id="ov-tag">01 · Core Insight</span>
         <h2 id="ov-title">Hand Anatomy Shapes Control &amp; Skill Evolution</h2>
@@ -3170,149 +3375,60 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
       <!-- Figure 2 FIRST: Complete Architecture Blueprint -->
       <figure class="fig-card" style="margin-bottom:24px">
         <div class="fig-frame">
-          <img src="assets/figures/fig2.png?v=20261230f2" alt="Figure 2: Framework overview of DUA-Evo" loading="lazy">
+          <img src="assets/figures/fig2.png?v=20261231b" alt="Figure 2: Framework overview of DUA-Evo" loading="lazy">
         </div>
         <figcaption class="fig-cap" id="fig2-cap">
           <b>Figure 2.</b> (a) Online Thumb/4-Finger split and three-layer bilateral communication (L1–L3); (b) offline role-attributed skill evolution.
         </figcaption>
       </figure>
 
-      <!-- Interactive 4-Phase Dual-Lane Schematic (Real Shadow Hand photo + HUD) -->
-      <div class="ds-card" id="dua-schematic">
-        <div class="ds-bar">
-          <div class="ds-phases" role="tablist" aria-label="DUA-Evo execution and evolution phases">
-            <button type="button" class="ds-pbtn" role="tab" aria-selected="true" data-dsp="0">1. Online · Touch Check</button>
-            <button type="button" class="ds-pbtn" role="tab" aria-selected="false" data-dsp="1">2. Offline · Critic Attribution</button>
-            <button type="button" class="ds-pbtn" role="tab" aria-selected="false" data-dsp="2">3. Offline · Skill Injection</button>
-            <button type="button" class="ds-pbtn" role="tab" aria-selected="false" data-dsp="3">4. Online · Fast-Path Lift ✓</button>
-          </div>
-          <button type="button" class="ds-pause" id="ds-pause">Pause animation</button>
-        </div>
-
-        <div class="ds-taskbar">
-          <span id="ds-task"><b>Example Task:</b> "Canned Food Arrangement" (Full Spatial + Visual Shift)</span>
-          <span class="ds-status" id="ds-status">Active: Online Pre-Lift Touch Check</span>
-        </div>
-
-        <div class="ds-colheads" aria-hidden="true">
-          <span></span>
-          <span class="c-hl" id="dsc-1">1. TACTILE / SCENE</span>
-          <span></span>
-          <span id="dsc-2">2. ROLE REASONING</span>
-          <span></span>
-          <span id="dsc-3">3. GATE / SKILL LOG</span>
-          <span></span>
-          <span id="dsc-4">4. TELEMETRY RECEIPT</span>
-        </div>
-
-        <!-- Lane 1: Online 1 + 4 Tactile Execution -->
-        <div class="ds-lane active" id="ds-lane-on">
-          <div class="ds-grid">
-            <div class="ds-who">
-              <span class="ds-pill"><i></i><span id="ds-on-pill">ACTIVE</span></span>
-              <b id="ds-on-title">Online · 1 + 4</b>
-              <span class="ds-who-tag">Frozen VLM · 0ΔW</span>
-              <span class="ds-who-sub" id="ds-on-sub">Planner · Thumb · 4F</span>
-            </div>
-            <div class="ds-cell">
-              <div class="ds-scene" id="ds-on-scene"></div>
-              <span class="ds-cap" id="ds-on-cap"></span>
-            </div>
-            <span class="ds-arr" aria-hidden="true">→</span>
-            <div class="ds-cell">
-              <div class="ds-quote" id="ds-on-quote"></div>
-            </div>
-            <span class="ds-arr" aria-hidden="true">→</span>
-            <div class="ds-cell">
-              <div class="ds-tools" id="ds-on-tools"></div>
-              <div class="ds-term" id="ds-on-term"></div>
-            </div>
-            <span class="ds-arr" aria-hidden="true">→</span>
-            <div class="ds-cell">
-              <div class="ds-receipt" id="ds-on-rec"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Center Handoff Strip -->
-        <div class="ds-handoff">
-          <span id="ds-handoff-txt">↓ Slip caught before lift — RGB + tactile trace routed to Offline Critic</span>
-        </div>
-
-        <!-- Lane 2: Offline CTDE Skill Evolution + Role Skill Bank -->
-        <div class="ds-lane" id="ds-lane-off">
-          <div class="ds-grid">
-            <div class="ds-who">
-              <span class="ds-pill"><i></i><span id="ds-off-pill">STANDBY</span></span>
-              <b id="ds-off-title">Offline · CTDE</b>
-              <span class="ds-who-tag">1 Demo · 0 Stage GT</span>
-              <span class="ds-who-sub" id="ds-off-sub">Critic · Mastery Freeze</span>
-            </div>
-            <div class="ds-cell">
-              <div class="ds-scene" id="ds-off-scene"></div>
-              <span class="ds-cap" id="ds-off-cap"></span>
-            </div>
-            <span class="ds-arr" aria-hidden="true">→</span>
-            <div class="ds-cell">
-              <div class="ds-quote" id="ds-off-quote"></div>
-            </div>
-            <span class="ds-arr" aria-hidden="true">→</span>
-            <div class="ds-cell">
-              <div class="ds-tools" id="ds-off-tools"></div>
-              <div class="ds-term" id="ds-off-term"></div>
-            </div>
-            <span class="ds-arr" aria-hidden="true">→</span>
-            <div class="ds-cell">
-              <div class="ds-receipt" id="ds-off-rec"></div>
-            </div>
-          </div>
-
-          <!-- Role Skill Bank (K_P, K_T, K_F) -->
-          <div class="ds-mem">
-            <div class="ds-mem-lbl">
-              <b id="ds-mem-h">Role Skill Bank</b>
-              <span>K = (K_P, K_T, K_F)</span>
-            </div>
-            <div class="ds-mslot" id="ds-mk-p">
-              <b>K_P · Planner</b>
-              <span id="ds-mk-p-v">Tray order &amp; reach · Frozen ✓</span>
-            </div>
-            <div class="ds-mslot" id="ds-mk-t">
-              <b>K_T · Thumb</b>
-              <span id="ds-mk-t-v">v0: smooth can edge slip</span>
-            </div>
-            <div class="ds-mslot" id="ds-mk-f">
-              <b>K_F · 4-Finger</b>
-              <span id="ds-mk-f-v">Enclosure wrap · Frozen ✓</span>
-            </div>
-            <span class="ds-mem-pill" id="ds-mem-pill">0ΔW · 83.0% SR</span>
-          </div>
-        </div>
-      </div>
-
       <!-- Animated Interactive Three-Layer Bilateral Communication Protocol (L1 -> L2 <-> L3) -->
       <div class="proto-shell" id="protocol-card">
         <div class="proto-top">
           <div class="proto-title">
-            <b id="proto-title">Three-Layer Bilateral Communication Protocol · What, When &amp; How</b>
+            <b id="proto-title">Three-Layer Bilateral Communication Protocol</b>
+            <small id="proto-sub">Interactive walkthrough of what agents exchange, when they deliberate, and how conflicts are resolved.</small>
           </div>
           <div class="proto-ctrls">
-            <div class="proto-tabs" role="tablist" aria-label="Select communication protocol layer">
-              <button type="button" class="proto-tab" role="tab" aria-selected="true" data-pmode="l1" id="ptab-l1">L1 · Sensory Bottleneck</button>
-              <button type="button" class="proto-tab" role="tab" aria-selected="false" data-pmode="l2" id="ptab-l2">L2 · Fast Path (85.4%)</button>
-              <button type="button" class="proto-tab" role="tab" aria-selected="false" data-pmode="l3" id="ptab-l3">L3 · Veto &amp; Repair (14.6%)</button>
-            </div>
             <button type="button" class="proto-auto" id="proto-auto">Pause</button>
           </div>
         </div>
 
-        <div class="proto-caption" id="proto-caption" data-layer="l1">
-          <span id="proto-cap-txt"><b>Information Layer (What):</b> Tactile, joint &amp; masked-visual streams stay strictly role-private; agents exchange only compact semantic proposals.</span>
-          <span class="proto-cap-pill" id="proto-cap-pill">L1 · Raw State Isolated</span>
+        <!-- Always-Visible Horizontal L1 -> L2 <-> L3 Pipeline Stepper -->
+        <div class="proto-stepper" role="tablist" aria-label="Select communication protocol layer">
+          <button type="button" class="proto-step" role="tab" aria-selected="true" data-pmode="l1" id="ptab-l1">
+            <span class="ps-badge l1">L1</span>
+            <span class="ps-txt">
+              <b id="ps-l1-h">Information · What</b>
+              <small id="ps-l1-s">Role-Private Sensory Bottleneck</small>
+            </span>
+          </button>
+          <span class="proto-flow-conn lit" id="pconn-12" aria-hidden="true">
+            <em id="pfc-12">Grasp</em>
+            <span class="pfc-arr">→</span>
+          </span>
+          <button type="button" class="proto-step" role="tab" aria-selected="false" data-pmode="l2" id="ptab-l2">
+            <span class="ps-badge l2">L2</span>
+            <span class="ps-txt">
+              <b id="ps-l2-h">Gating · When</b>
+              <small id="ps-l2-s">Zero-LLM Fast Path (85.4%)</small>
+            </span>
+          </button>
+          <span class="proto-flow-conn" id="pconn-23" aria-hidden="true">
+            <em id="pfc-23">Anomaly ⇄ Retry</em>
+            <span class="pfc-arr">⇄</span>
+          </span>
+          <button type="button" class="proto-step" role="tab" aria-selected="false" data-pmode="l3" id="ptab-l3">
+            <span class="ps-badge l3">L3</span>
+            <span class="ps-txt">
+              <b id="ps-l3-h">Resolution · How</b>
+              <small id="ps-l3-s">Safety Veto &amp; Asym. Repair (14.6%)</small>
+            </span>
+          </button>
         </div>
 
         <div class="proto-stage">
-          <svg id="proto-svg" viewBox="0 0 960 318" role="img" aria-label="Animated Three-Layer Bilateral Communication Protocol diagram (L1 Sensory Bottleneck, L2 Event-Triggered Gate, L3 Safety-Ordered Consensus and Asymmetric Synthesis)"></svg>
+          <svg id="proto-svg" viewBox="0 0 960 304" role="img" aria-label="Animated Three-Layer Bilateral Communication Protocol interactive showcase"></svg>
         </div>
 
         <div class="proto-stats">
@@ -3703,7 +3819,7 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="js/i18n-v25.js?v=20261230l3"></script>
-<script src="js/main-v25.js?v=20261230l3"></script>
+<script src="js/i18n-v25.js?v=20261231e"></script>
+<script src="js/main-v25.js?v=20261231e"></script>
 </body>
 </html>
