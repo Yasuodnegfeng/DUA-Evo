@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/favicon.svg?v=purple" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style id="duaevo-styles">
 /* ==========================================================================
@@ -172,29 +172,6 @@ code {
   align-items: center;
   gap: 10px;
 }
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .12);
-  border: 1px solid rgba(255, 255, 255, .24);
-}
-.lang-switch button {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: rgba(255, 255, 255, .82);
-  font: 600 12px/1 var(--sans);
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background .16s, color .16s;
-}
-.lang-switch button[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); }
-.nav.solid .lang-switch { background: var(--mist); border-color: var(--line-strong); }
-.nav.solid .lang-switch button { color: var(--text); }
-.nav.solid .lang-switch button[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
 .nav-cta {
   display: inline-flex;
   align-items: center;
@@ -3002,10 +2979,6 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
       <a href="#bibtex">BibTeX</a>
     </nav>
     <div class="nav-right">
-      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-      </div>
       <span class="nav-cta disabled-soon" id="nav-code-cta" aria-disabled="true">Code · Coming Soon</span>
     </div>
   </div>
@@ -3020,14 +2993,14 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
   </div>
   <ol class="toc-list">
     <span class="toc-rail" aria-hidden="true"><i id="toc-rail-fill"></i></span>
-    <li><a class="toc-link" href="#top" aria-current="true"><span class="toc-num">00</span><span class="toc-txt" data-en="Showcase" data-zh="首屏演示">Showcase</span></a></li>
-    <li><a class="toc-link" href="#overview"><span class="toc-num">01</span><span class="toc-txt" data-en="Core Insight" data-zh="核心洞见">Core Insight</span></a></li>
-    <li><a class="toc-link" href="#online"><span class="toc-num">02</span><span class="toc-txt" data-en="Online Control" data-zh="在线协同">Online Control</span></a></li>
-    <li><a class="toc-link" href="#evolution"><span class="toc-num">03</span><span class="toc-txt" data-en="Skill Evolution" data-zh="离线演化">Skill Evolution</span></a></li>
-    <li><a class="toc-link" href="#benchmarks"><span class="toc-num">04</span><span class="toc-txt" data-en="Benchmarks" data-zh="定量评测">Benchmarks</span></a></li>
-    <li><a class="toc-link" href="#simulator"><span class="toc-num">05</span><span class="toc-txt" data-en="8 Sim Tasks" data-zh="仿真全集">8 Sim Tasks</span></a></li>
-    <li><a class="toc-link" href="#realworld"><span class="toc-num">06</span><span class="toc-txt" data-en="Real Robot" data-zh="真机实拍">Real Robot</span></a></li>
-    <li><a class="toc-link" href="#bibtex"><span class="toc-num">07</span><span class="toc-txt" data-en="BibTeX" data-zh="论文引用">BibTeX</span></a></li>
+    <li><a class="toc-link" href="#top" aria-current="true"><span class="toc-num">00</span><span class="toc-txt">Showcase</span></a></li>
+    <li><a class="toc-link" href="#overview"><span class="toc-num">01</span><span class="toc-txt">Core Insight</span></a></li>
+    <li><a class="toc-link" href="#online"><span class="toc-num">02</span><span class="toc-txt">Online Control</span></a></li>
+    <li><a class="toc-link" href="#evolution"><span class="toc-num">03</span><span class="toc-txt">Skill Evolution</span></a></li>
+    <li><a class="toc-link" href="#benchmarks"><span class="toc-num">04</span><span class="toc-txt">Benchmarks</span></a></li>
+    <li><a class="toc-link" href="#simulator"><span class="toc-num">05</span><span class="toc-txt">8 Sim Tasks</span></a></li>
+    <li><a class="toc-link" href="#realworld"><span class="toc-num">06</span><span class="toc-txt">Real Robot</span></a></li>
+    <li><a class="toc-link" href="#bibtex"><span class="toc-num">07</span><span class="toc-txt">BibTeX</span></a></li>
   </ol>
 </nav>
 
@@ -3820,7 +3793,6 @@ tr.grp td { text-align: left; font-size: 11px; font-weight: 600; color: var(--mu
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="js/i18n-v25.js?v=20261231f"></script>
-<script src="js/main-v25.js?v=20261231f"></script>
+<script src="js/main-v25.js?v=20261231g"></script>
 </body>
 </html>

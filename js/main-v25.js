@@ -5,7 +5,7 @@
   "use strict";
 
   const reduceMotion = false;
-  const isZh = () => !!(window.DUAEVO_I18N && window.DUAEVO_I18N.isZh());
+  const isZh = () => false;
 
   /* ========================================================================
      0. VERIFIED PAPER & VIDEO DATASETS (8 SIMULATOR TASKS + 4 REAL TASKS)
@@ -3075,6 +3075,20 @@
   }
 
   function boot() {
+    try { localStorage.removeItem("duaevo_lang"); } catch (_) {}
+    if (typeof window.renderMathInElement === "function") {
+      try {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "option"],
+          throwOnError: false,
+          strict: false
+        });
+      } catch (_) {}
+    }
     const tasks = [
       setupTopNav,
       setupSideToc,
