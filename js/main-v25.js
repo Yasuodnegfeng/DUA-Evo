@@ -220,8 +220,10 @@
   const TABLE3_ROWS = [
     { vals: ["Single-Agent VLM", "<b>14.9</b>", "300.2", "27.9", "1.04", "<b>87.7</b>", "66.0"] },
     { vals: ["Planner + Hand Agent", "24.9", "247.1", "<b>12.1</b>", "<b>0.91</b>", "83.1", "61.0"] },
-    { vals: ["w/o Pre-Lift Check", "39.5", "318.3", "23.1", "—", "—", "52.0"] },
-    { vals: ["Always-On Verify", "66.7", "495.4", "17.8", "15.88", "0.0", "36.0"] },
+    { vals: ["L1: Shared Full-Hand State", "42.8", "351.6", "15.7", "3.41", "72.0", "59.4"] },
+    { vals: ["L2: w/o Pre-Lift Check", "39.5", "318.3", "23.1", "—", "—", "52.0"] },
+    { vals: ["L2: Always-On Verification", "66.7", "495.4", "17.8", "15.88", "0.0", "36.0"] },
+    { vals: ["L3: w/o Veto & Asym. Synth.", "46.8", "376.3", "16.6", "2.86", "69.1", "48.4"] },
     { ours: true, vals: ["DUA-Evo (Ours)", "21.8", "<b>220.6</b>", "12.5", "1.74", "85.4", "<b>83.0</b>"] }
   ];
 
@@ -232,14 +234,17 @@
     { ours: true, vals: ["DUA-Evo (Full)", "<b>83.0</b>", "<b>74.5</b>", "<b>78.8</b>"] }
   ];
 
-  const TABLE4B_COLS = ["Variant (from v0)", "Rollouts", "SR (%)", "LSCR (%)"];
+  const TABLE4B_COLS = ["Variant (from v0)", "Rollouts", "SR (%)", "LSCR (%)", "Cost ($)"];
   const TABLE4B_ROWS = [
-    { vals: ["v0 (Video-init)", "0", "0.0", "50.0"] },
-    { vals: ["Single-Agent Serial", "40", "0.0", "43.8"] },
-    { vals: ["Single-Agent + Pop-Evo (@48)", "48", "0.0", "75.0"] },
-    { ours: true, vals: ["DUA-Evo (@48 matched)", "<b>48</b>", "<b>62.5</b>", "<b>90.6</b>"] },
-    { vals: ["Single-Agent + Pop-Evo (final)", "60", "0.0", "75.0"] },
-    { ours: true, vals: ["DUA-Evo (Full final)", "64", "<b>83.0</b>", "<b>92.7</b>"] }
+    { vals: ["v0 (Video-init, n=4)", "0", "0.0", "50.0", "0.0"] },
+    { vals: ["Single-Agent Serial (n=4)", "40", "0.0", "43.8", "16.5"] },
+    { vals: ["Single-Agent + Pop-Evo (@48)", "48", "0.0", "75.0", "14.0"] },
+    { vals: ["TI/MRL Split (@48)", "48", "0.0", "43.8", "31.2"] },
+    { ours: true, vals: ["DUA-Evo (@48, dev)", "<b>48</b>", "<b>62.5</b>", "<b>90.6</b>", "<b>13.5</b>"] },
+    { vals: ["Single-Agent + Pop-Evo (@60)", "60", "0.0", "75.0", "17.8"] },
+    { vals: ["TI/MRL Split (@60)", "60", "0.0", "50.0", "41.3"] },
+    { ours: true, vals: ["DUA-Evo (@64, dev)", "64", "<b>87.5</b>", "<b>96.9</b>", "<b>21.0</b>"] },
+    { ours: true, vals: ["DUA-Evo (held-out n=200)", "—", "<b>83.0</b>", "<b>92.7</b>", "—"] }
   ];
 
   const TABLE5_COLS = ["Physical Task", "Success / Trials", "SR (%)"];
@@ -1231,31 +1236,34 @@
               ]
             },
             {
-              title: zh ? "Q2 · 提拉前校验机制（Canned Food）" : "Q2 · Pre-Lift Verification (Canned Food)",
-              deltaLabel: "+31.0 pp",
+              title: zh ? "Q2 · 三层通信协议消融（Canned Food）" : "Q2 · Three-Layer Comm. Ablations (Canned Food)",
+              deltaLabel: "+23.6–47.0 pp",
               bars: [
-                { label: "DUA-Evo\n(Gate)", flatLabel: "DUA-Evo (Gate)", val: 83.0, col: "#7C3AED", grad: GRADS.teal, ours: true, note: "220.6k tok · 1.74 s check · 85.4% fast path" },
-                { label: "w/o\nPre-Lift", flatLabel: "w/o Pre-Lift", val: 52.0, col: "#EA580C", grad: GRADS.amber, note: "318.3k tok · 39.5 calls · 48% timeout" },
-                { label: "Always-On\nVLM", flatLabel: "Always-On VLM", val: 36.0, col: "#DC2626", grad: GRADS.red, note: "495.4k tok · 15.88 s check · 0% fast path" }
+                { label: "DUA-Evo\n(Full)", flatLabel: "DUA-Evo (Full)", val: 83.0, col: "#7C3AED", grad: GRADS.teal, ours: true, note: "220.6k tok · 14.24 s/grasp · 85.4% fast path" },
+                { label: "L1:\nShared", flatLabel: "L1: Shared Full State", val: 59.4, col: "#0D9488", grad: "linear-gradient(180deg, #14B8A6 0%, #0F766E 100%)", note: "351.6k tok (+59.4%) · 42.8 calls · 72.0% fast path" },
+                { label: "L2: w/o\nPre-Lift", flatLabel: "L2: w/o Pre-Lift Check", val: 52.0, col: "#EA580C", grad: GRADS.amber, note: "318.3k tok · 39.5 calls · 48% timeout" },
+                { label: "L3: w/o\nVeto", flatLabel: "L3: w/o Veto & Asym. Synth.", val: 48.4, col: "#9333EA", grad: "linear-gradient(180deg, #A855F7 0%, #7E22CE 100%)", note: "376.3k tok (+70.6%) · 0 safety aborts · 51.6% timeout" },
+                { label: "L2:\nAll-VLM", flatLabel: "L2: Always-On Verify", val: 36.0, col: "#DC2626", grad: GRADS.red, note: "495.4k tok · 33.68 s/grasp · 26.7% clean over-interv." }
               ]
             },
             {
               title: zh ? "Q3 · 技能演化全任务成功率 SR (%)" : "Q3 · Skill Evolution Full-Task SR (%)",
               deltaLabel: "0% → 83.0%",
               bars: [
-                { label: "DUA-Evo\n@64", flatLabel: "DUA-Evo @64", val: 83.0, col: "#7C3AED", grad: GRADS.teal, ours: true, note: "92.7% LSCR · verified mastery freezing" },
-                { label: "DUA-Evo\n@48", flatLabel: "DUA-Evo @48", val: 62.5, col: "#8B5CF6", grad: GRADS.teal2, ours: true, note: "90.6% LSCR · matched 48-rollout budget" },
-                { label: "Pop-Evo\n@60", flatLabel: "Pop-Evo @60", val: 0.0, col: "#94A3B8", grad: GRADS.slate, note: "Single-Agent + Pop-Evo: 0.0% SR / 75.0% LSCR" }
+                { label: "DUA-Evo\n(test)", flatLabel: "DUA-Evo (held-out n=200)", val: 83.0, col: "#7C3AED", grad: GRADS.teal, ours: true, note: "92.7% LSCR · $21.0 dev+evo cost (87.5% dev SR)" },
+                { label: "DUA-Evo\n@48", flatLabel: "DUA-Evo @48 (dev)", val: 62.5, col: "#8B5CF6", grad: GRADS.teal2, ours: true, note: "90.6% LSCR · $13.5 cost at matched 48 rollouts" },
+                { label: "TI/MRL\n@60", flatLabel: "TI/MRL Split @60", val: 0.0, col: "#D97706", grad: GRADS.amber, note: "Mismatched split: 0% SR · 50.0% LSCR · $41.3 (1.97× cost)" },
+                { label: "Pop-Evo\n@60", flatLabel: "Single-Agent + Pop-Evo @60", val: 0.0, col: "#94A3B8", grad: GRADS.slate, note: "Monolithic Pop-Evo: 0.0% SR · 75.0% LSCR · $17.8" }
               ]
             },
             {
               title: zh ? "Q3 · 技能演化阶段完成率 LSCR (%)" : "Q3 · Skill Evolution Stage Completion (LSCR %)",
-              deltaLabel: "+17.7 pp",
+              deltaLabel: "+17.7–42.7 pp",
               bars: [
-                { label: "DUA-Evo\n@64", flatLabel: "DUA-Evo @64", val: 92.7, col: "#7C3AED", grad: GRADS.teal, ours: true, note: "83.0% full-task SR from single demo v0" },
-                { label: "DUA-Evo\n@48", flatLabel: "DUA-Evo @48", val: 90.6, col: "#8B5CF6", grad: GRADS.teal2, ours: true, note: "62.5% full-task SR at matched 48 rollouts" },
-                { label: "Pop-Evo\n@60", flatLabel: "Pop-Evo @60", val: 75.0, col: "#4F46E5", grad: GRADS.cyan, note: "Stalls at 0.0% full-task SR" },
-                { label: "v0\nVideo-init", flatLabel: "v0 Video-init", val: 50.0, col: "#94A3B8", grad: GRADS.slate, note: "Initial cold-start before evolution" }
+                { label: "DUA-Evo\n(test)", flatLabel: "DUA-Evo (held-out n=200)", val: 92.7, col: "#7C3AED", grad: GRADS.teal, ours: true, note: "96.9% dev LSCR @64 · 83.0% held-out SR · $21.0" },
+                { label: "DUA-Evo\n@48", flatLabel: "DUA-Evo @48 (dev)", val: 90.6, col: "#8B5CF6", grad: GRADS.teal2, ours: true, note: "62.5% full-task SR · $13.5 at matched 48 rollouts" },
+                { label: "Pop-Evo\n@60", flatLabel: "Single-Agent + Pop-Evo @60", val: 75.0, col: "#4F46E5", grad: GRADS.cyan, note: "Stalls at 0.0% full-task SR ($17.8)" },
+                { label: "TI/MRL\n@60", flatLabel: "TI/MRL Split @60", val: 50.0, col: "#D97706", grad: GRADS.amber, note: "Mismatched split stalls at 0.0% SR ($41.3, 1.97× cost)" }
               ]
             }
           ]
@@ -1709,34 +1717,42 @@
     if (!card || !svg) return;
 
     const DUA_PTS = [
-      { r: 0,  sr: 0.0,  lscr: 50.0, tagEn: "v0 · Single-demo cold start", tagZh: "v0 · 单视频冷启动" },
-      { r: 16, sr: 0.0,  lscr: 46.9, tagEn: "Stage 1–2 tactile alignment", tagZh: "早期阶段触觉校准" },
-      { r: 32, sr: 0.0,  lscr: 71.9, tagEn: "Stage 3 mastery unlocked (+25 pp LSCR)", tagZh: "前三物体稳定突破 (+25 pp LSCR)" },
-      { r: 40, sr: 25.0, lscr: 65.6, tagEn: "First complete 4-object success (25.0% SR)", tagZh: "首次实现四物体全任务成功 (25.0% SR)" },
-      { r: 48, sr: 62.5, lscr: 90.6, tagEn: "Matched-budget leap (62.5% SR / 90.6% LSCR)", tagZh: "等预算跃升 (62.5% SR / 90.6% LSCR)" },
-      { r: 56, sr: 62.5, lscr: 87.5, tagEn: "Mastery freezing prevents regression", tagZh: "熟练度冻结防止退化" },
-      { r: 64, sr: 87.5, lscr: 96.9, tagEn: "Final dev ckpt (87.5% SR) → 83.0% held-out (n=200)", tagZh: "最终演化版本 (87.5% SR) → 独立泛化 83.0% (n=200)" }
+      { r: 0,  sr: 0.0,  lscr: 50.0, cost: 0.00,  tagEn: "v0 · Single-demo cold start ($0.0)", tagZh: "v0 · 单视频冷启动 ($0.0)" },
+      { r: 16, sr: 0.0,  lscr: 46.9, cost: 3.29,  tagEn: "Stage 1–2 tactile alignment ($3.3)", tagZh: "早期阶段触觉校准 ($3.3)" },
+      { r: 32, sr: 0.0,  lscr: 71.9, cost: 5.21,  tagEn: "Stage 3 mastery unlocked (+25 pp LSCR, $5.2)", tagZh: "前三物体稳定突破 (+25 pp LSCR, $5.2)" },
+      { r: 40, sr: 25.0, lscr: 65.6, cost: 9.28,  tagEn: "First 4-object success (25.0% SR, $9.3)", tagZh: "首次实现四物体全任务成功 (25.0% SR, $9.3)" },
+      { r: 48, sr: 62.5, lscr: 90.6, cost: 13.51, tagEn: "Matched-budget leap (62.5% SR / 90.6% LSCR, $13.5)", tagZh: "等预算跃升 (62.5% SR / 90.6% LSCR, $13.5)" },
+      { r: 56, sr: 62.5, lscr: 87.5, cost: 17.58, tagEn: "Mastery freezing prevents regression ($17.6)", tagZh: "熟练度冻结防止退化 ($17.6)" },
+      { r: 64, sr: 87.5, lscr: 96.9, cost: 20.95, tagEn: "Final dev (87.5% SR, $21.0) → 83.0% held-out (n=200)", tagZh: "最终演化版 (87.5% SR, $21.0) → 独立测试 83.0% (n=200)" }
+    ];
+    const TIMRL_PTS = [
+      { r: 0,  sr: 0.0, lscr: 12.50, cost: 0.00 },
+      { r: 12, sr: 0.0, lscr: 31.25, cost: 6.03 },
+      { r: 24, sr: 0.0, lscr: 31.25, cost: 12.31 },
+      { r: 36, sr: 0.0, lscr: 37.50, cost: 18.54 },
+      { r: 48, sr: 0.0, lscr: 43.75, cost: 31.24 },
+      { r: 60, sr: 0.0, lscr: 50.00, cost: 41.32 }
     ];
     const POP_PTS = [
-      { r: 0,  sr: 0.0, lscr: 50.0 },
-      { r: 12, sr: 0.0, lscr: 37.5 },
-      { r: 24, sr: 0.0, lscr: 37.5 },
-      { r: 36, sr: 0.0, lscr: 43.75 },
-      { r: 48, sr: 0.0, lscr: 75.0 },
-      { r: 60, sr: 0.0, lscr: 75.0 }
+      { r: 0,  sr: 0.0, lscr: 50.0,  cost: 0.00 },
+      { r: 12, sr: 0.0, lscr: 37.5,  cost: 2.86 },
+      { r: 24, sr: 0.0, lscr: 37.5,  cost: 5.80 },
+      { r: 36, sr: 0.0, lscr: 43.75, cost: 8.95 },
+      { r: 48, sr: 0.0, lscr: 75.0,  cost: 13.97 },
+      { r: 60, sr: 0.0, lscr: 75.0,  cost: 17.84 }
     ];
     const SER_PTS = [
-      { r: 0,  sr: 0.0, lscr: 50.0 },
-      { r: 4,  sr: 0.0, lscr: 43.75 },
-      { r: 8,  sr: 0.0, lscr: 56.25 },
-      { r: 12, sr: 0.0, lscr: 50.0 },
-      { r: 16, sr: 0.0, lscr: 37.5 },
-      { r: 20, sr: 0.0, lscr: 68.75 },
-      { r: 24, sr: 0.0, lscr: 68.75 },
-      { r: 28, sr: 0.0, lscr: 56.25 },
-      { r: 32, sr: 0.0, lscr: 62.5 },
-      { r: 36, sr: 0.0, lscr: 56.25 },
-      { r: 40, sr: 0.0, lscr: 43.75 }
+      { r: 0,  sr: 0.0, lscr: 50.0,  cost: 0.00 },
+      { r: 4,  sr: 0.0, lscr: 43.75, cost: 1.79 },
+      { r: 8,  sr: 0.0, lscr: 56.25, cost: 3.34 },
+      { r: 12, sr: 0.0, lscr: 50.0,  cost: 5.00 },
+      { r: 16, sr: 0.0, lscr: 37.5,  cost: 6.78 },
+      { r: 20, sr: 0.0, lscr: 68.75, cost: 8.11 },
+      { r: 24, sr: 0.0, lscr: 68.75, cost: 9.42 },
+      { r: 28, sr: 0.0, lscr: 56.25, cost: 11.27 },
+      { r: 32, sr: 0.0, lscr: 62.5,  cost: 12.91 },
+      { r: 36, sr: 0.0, lscr: 56.25, cost: 14.71 },
+      { r: 40, sr: 0.0, lscr: 43.75, cost: 16.51 }
     ];
 
     let curMode = "sr";
@@ -1766,20 +1782,30 @@
           legendEl.innerHTML = `
             <span><i class="evo-leg-ln" style="background:#7C3AED"></i>DUA-Evo SR</span>
             <span><i class="evo-leg-ln" style="background:#4F46E5"></i>DUA-Evo LSCR</span>
-            <span><i class="evo-leg-ln" style="background:#EA580C"></i>Pop-Evo SR</span>
+            <span><i class="evo-leg-ln dashed" style="--lc:#C47B1E"></i>${zh ? "TI/MRL 错配划分 (0% SR)" : "TI/MRL Split (0% SR)"}</span>
+            <span><i class="evo-leg-ln" style="background:#C85A4A"></i>Pop-Evo (0% SR)</span>
             <span><i class="evo-leg-ln dotted" style="--lc:#7C3AED"></i>${zh ? "独立测试 (83.0%)" : "Held-Out (83.0%)"}</span>`;
-        } else {
+        } else if (mode === "lscr") {
           legendEl.innerHTML = `
             <span><i class="evo-leg-ln" style="background:#7C3AED"></i>DUA-Evo LSCR</span>
-            <span><i class="evo-leg-ln" style="background:#EA580C"></i>Pop-Evo LSCR</span>
+            <span><i class="evo-leg-ln" style="background:#C85A4A"></i>Pop-Evo LSCR</span>
+            <span><i class="evo-leg-ln dashed" style="--lc:#C47B1E"></i>${zh ? "TI/MRL 错配划分" : "TI/MRL Split"}</span>
             <span><i class="evo-leg-ln" style="background:#94A3B8"></i>Serial LSCR</span>
             <span><i class="evo-leg-ln dotted" style="--lc:#7C3AED"></i>${zh ? "独立测试 (92.7%)" : "Held-Out (92.7%)"}</span>`;
+        } else {
+          legendEl.innerHTML = `
+            <span><i class="evo-leg-ln" style="background:#7C3AED"></i>DUA-Evo ($21.0 · 83% SR)</span>
+            <span><i class="evo-leg-ln dashed" style="--lc:#C47B1E"></i>${zh ? "TI/MRL 错配划分 ($41.3 · 1.97×)" : "TI/MRL Split ($41.3 · 1.97×)"}</span>
+            <span><i class="evo-leg-ln" style="background:#C85A4A"></i>Pop-Evo ($17.8 · 0% SR)</span>
+            <span><i class="evo-leg-ln" style="background:#94A3B8"></i>Serial ($16.5 · 0% SR)</span>`;
         }
       }
 
       const x0 = 56, x1 = 842, y0 = 26, y1 = 232;
       const px = (r) => x0 + 18 + (r / 64) * (x1 - x0 - 44);
-      const py = (v) => y1 - (v / 100) * (y1 - y0);
+      const isCost = mode === "cost";
+      const yMax = isCost ? 50 : 100;
+      const py = (v) => y1 - (v / yMax) * (y1 - y0);
 
       let html = `
         <defs>
@@ -1790,10 +1816,10 @@
         </defs>`;
 
       // Y gridlines & ticks
-      [0, 25, 50, 75, 100].forEach((yv) => {
+      (isCost ? [0, 10, 20, 30, 40, 50] : [0, 25, 50, 75, 100]).forEach((yv) => {
         const y = py(yv);
         html += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="${yv === 0 ? "#94A3B8" : "#E2E8F0"}" stroke-width="${yv === 0 ? "1.3" : "1"}" ${yv > 0 ? 'stroke-dasharray="4 4"' : ""}/>`;
-        html += `<text x="${x0 - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#64748B" font-family="JetBrains Mono, monospace">${yv}%</text>`;
+        html += `<text x="${x0 - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#64748B" font-family="JetBrains Mono, monospace">${isCost ? "$" + yv : yv + "%"}</text>`;
       });
 
       // X ticks & axis caption
@@ -1803,11 +1829,13 @@
       });
       html += `<text x="${((x0 + x1) / 2).toFixed(1)}" y="${y1 + 42}" text-anchor="middle" font-size="12" fill="#64748B" font-family="Inter, sans-serif">${zh ? "累计开发轨迹数（Cumulative Development Rollouts）" : "Cumulative Development Rollouts"}</text>`;
 
-      // Held-out test reference line
-      const refVal = mode === "sr" ? 83.0 : 92.7;
-      const refY = py(refVal);
-      html += `<line x1="${x0}" y1="${refY.toFixed(1)}" x2="${x1}" y2="${refY.toFixed(1)}" stroke="#7C3AED" stroke-opacity="0.52" stroke-width="1.35" stroke-dasharray="3 4"/>`;
-      html += `<text class="ev-lbl" x="${x0 + 10}" y="${(refY - 6).toFixed(1)}" font-size="11" font-weight="600" fill="#5B21B6" font-family="JetBrains Mono, monospace">${zh ? `独立测试 (n=200): ${refVal.toFixed(1)}%` : `Held-out test (n=200): ${refVal.toFixed(1)}%`}</text>`;
+      if (!isCost) {
+        // Held-out test reference line
+        const refVal = mode === "sr" ? 83.0 : 92.7;
+        const refY = py(refVal);
+        html += `<line x1="${x0}" y1="${refY.toFixed(1)}" x2="${x1}" y2="${refY.toFixed(1)}" stroke="#7C3AED" stroke-opacity="0.52" stroke-width="1.35" stroke-dasharray="3 4"/>`;
+        html += `<text class="ev-lbl" x="${x0 + 10}" y="${(refY - 6).toFixed(1)}" font-size="11" font-weight="600" fill="#5B21B6" font-family="JetBrains Mono, monospace">${zh ? `独立测试 (n=200): ${refVal.toFixed(1)}%` : `Held-out test (n=200): ${refVal.toFixed(1)}%`}</text>`;
+      }
 
       // Vertical hover crosshair
       html += `<line id="ev-xh" x1="${px(0)}" y1="${y0}" x2="${px(0)}" y2="${y1}" stroke="#0F172A" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
@@ -1823,16 +1851,14 @@
         const dArea = `${dSr} L ${px(64).toFixed(1)} ${y1.toFixed(1)} L ${px(0).toFixed(1)} ${y1.toFixed(1)} Z`;
 
         html += `<path class="ev-area" d="${dArea}" fill="url(#ev-teal-grad)"/>`;
-        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:120ms" d="${dPop}" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:120ms" d="${dPop}" fill="none" stroke="#C85A4A" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>`;
         html += `<path class="ev-line" pathLength="1000" style="--ev-delay:80ms" d="${dLscr}" fill="none" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>`;
         html += `<path class="ev-line" pathLength="1000" style="--ev-delay:0ms" d="${dSr}" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round"/>`;
         html += `<path class="ev-flow" pathLength="1000" d="${dSr}" fill="none" stroke="#EDE9FE" stroke-width="2.2" stroke-linecap="round"/>`;
 
-        // Pop-Evo end label
-        html += `<circle class="ev-dot" style="--dot-d:820ms" cx="${px(60).toFixed(1)}" cy="${py(0).toFixed(1)}" r="4.5" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>`;
-        html += `<text class="ev-lbl" x="${px(60).toFixed(1)}" y="${(py(0) - 11).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#C2410C" font-family="JetBrains Mono, monospace">0.0% (Pop-Evo)</text>`;
+        html += `<circle class="ev-dot" style="--dot-d:820ms" cx="${px(60).toFixed(1)}" cy="${py(0).toFixed(1)}" r="4.5" fill="#FFFFFF" stroke="#C47B1E" stroke-width="2"/>`;
+        html += `<text class="ev-lbl" x="${px(58).toFixed(1)}" y="${(py(0) - 11).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#9A5E12" font-family="JetBrains Mono, monospace">${zh ? "全部基线：0.0%（含 TI/MRL）" : "All baselines: 0.0% (incl. TI/MRL)"}</text>`;
 
-        // DUA-Evo checkpoints
         DUA_PTS.forEach((d, idx) => {
           const cx = px(d.r), ysr = py(d.sr), ylscr = py(d.lscr);
           const dotDelay = 200 + idx * 140;
@@ -1849,30 +1875,36 @@
             }
           }
           const note = zh ? d.tagZh : d.tagEn;
-          html += `<rect class="ev-hit" data-r="${d.r}" data-x="${cx.toFixed(1)}" data-tv="SR ${d.sr.toFixed(1)}% · LSCR ${d.lscr.toFixed(1)}%" data-tl="DUA-Evo · ${d.r === 0 ? "v0 (0 rollouts)" : `@${d.r} rollouts`}" data-tc="#7C3AED" data-tn="${note}" x="${(cx - 38).toFixed(1)}" y="${y0}" width="76" height="${y1 - y0}" fill="transparent" style="cursor:crosshair"/>`;
+          html += `<rect class="ev-hit" data-r="${d.r}" data-x="${cx.toFixed(1)}" data-tv="SR ${d.sr.toFixed(1)}% · LSCR ${d.lscr.toFixed(1)}% · $${d.cost.toFixed(1)}" data-tl="DUA-Evo · ${d.r === 0 ? "v0 (0 rollouts)" : `@${d.r} rollouts`}" data-tc="#7C3AED" data-tn="${note}" x="${(cx - 38).toFixed(1)}" y="${y0}" width="76" height="${y1 - y0}" fill="transparent" style="cursor:crosshair"/>`;
         });
-      } else {
+      } else if (mode === "lscr") {
         const duaCoords = DUA_PTS.map((d) => [px(d.r), py(d.lscr)]);
         const popCoords = POP_PTS.map((d) => [px(d.r), py(d.lscr)]);
+        const tiCoords  = TIMRL_PTS.map((d) => [px(d.r), py(d.lscr)]);
         const serCoords = SER_PTS.map((d) => [px(d.r), py(d.lscr)]);
 
         const dDua = monotonePath(duaCoords);
         const dPop = monotonePath(popCoords);
+        const dTi  = monotonePath(tiCoords);
         const dSer = monotonePath(serCoords);
         const dArea = `${dDua} L ${px(64).toFixed(1)} ${y1.toFixed(1)} L ${px(0).toFixed(1)} ${y1.toFixed(1)} Z`;
 
         html += `<path class="ev-area" d="${dArea}" fill="url(#ev-teal-grad)"/>`;
-        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:160ms" d="${dSer}" fill="none" stroke="#94A3B8" stroke-width="2.0" stroke-linecap="round"/>`;
-        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:90ms" d="${dPop}" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:180ms" d="${dSer}" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-linecap="round"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:130ms" d="${dTi}" fill="none" stroke="#C47B1E" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:90ms" d="${dPop}" fill="none" stroke="#C85A4A" stroke-width="2.4" stroke-linecap="round"/>`;
         html += `<path class="ev-line" pathLength="1000" style="--ev-delay:0ms" d="${dDua}" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round"/>`;
         html += `<path class="ev-flow" pathLength="1000" d="${dDua}" fill="none" stroke="#EDE9FE" stroke-width="2.2" stroke-linecap="round"/>`;
 
         POP_PTS.forEach((d, idx) => {
-          const cx = px(d.r), cy = py(d.lscr);
-          html += `<circle class="ev-dot" style="--dot-d:${260 + idx * 110}ms" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>`;
+          html += `<circle class="ev-dot" style="--dot-d:${240 + idx * 100}ms" cx="${px(d.r).toFixed(1)}" cy="${py(d.lscr).toFixed(1)}" r="4" fill="#FFFFFF" stroke="#C85A4A" stroke-width="2"/>`;
         });
-        html += `<text class="ev-lbl" x="${px(60).toFixed(1)}" y="${(py(75.0) + 18).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#C2410C" font-family="JetBrains Mono, monospace">75.0% (0% SR)</text>`;
-        html += `<text class="ev-lbl" x="${px(40).toFixed(1)}" y="${(py(43.75) + 18).toFixed(1)}" text-anchor="middle" font-size="11" fill="#64748B" font-family="JetBrains Mono, monospace">43.8% Serial</text>`;
+        TIMRL_PTS.forEach((d, idx) => {
+          html += `<circle class="ev-dot" style="--dot-d:${280 + idx * 100}ms" cx="${px(d.r).toFixed(1)}" cy="${py(d.lscr).toFixed(1)}" r="4.2" fill="#FFFFFF" stroke="#C47B1E" stroke-width="2"/>`;
+        });
+        html += `<text class="ev-lbl" x="${px(60).toFixed(1)}" y="${(py(75.0) + 18).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#A94436" font-family="JetBrains Mono, monospace">75.0% Pop-Evo</text>`;
+        html += `<text class="ev-lbl" x="${px(60).toFixed(1)}" y="${(py(50.0) + 18).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#9A5E12" font-family="JetBrains Mono, monospace">50.0% TI/MRL</text>`;
+        html += `<text class="ev-lbl" x="${px(40).toFixed(1)}" y="${(py(43.75) + 18).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#64748B" font-family="JetBrains Mono, monospace">43.8% Serial</text>`;
 
         DUA_PTS.forEach((d, idx) => {
           const cx = px(d.r), cy = py(d.lscr);
@@ -1886,6 +1918,50 @@
           }
           const note = zh ? d.tagZh : d.tagEn;
           html += `<rect class="ev-hit" data-r="${d.r}" data-x="${cx.toFixed(1)}" data-tv="LSCR ${d.lscr.toFixed(1)}% · SR ${d.sr.toFixed(1)}%" data-tl="DUA-Evo · ${d.r === 0 ? "v0 (0 rollouts)" : `@${d.r} rollouts`}" data-tc="#7C3AED" data-tn="${note}" x="${(cx - 38).toFixed(1)}" y="${y0}" width="76" height="${y1 - y0}" fill="transparent" style="cursor:crosshair"/>`;
+        });
+      } else {
+        // COST MODE: Cumulative Evolution API Cost (USD)
+        const duaCoords = DUA_PTS.map((d) => [px(d.r), py(d.cost)]);
+        const tiCoords  = TIMRL_PTS.map((d) => [px(d.r), py(d.cost)]);
+        const popCoords = POP_PTS.map((d) => [px(d.r), py(d.cost)]);
+        const serCoords = SER_PTS.map((d) => [px(d.r), py(d.cost)]);
+
+        const dDua = monotonePath(duaCoords);
+        const dTi  = monotonePath(tiCoords);
+        const dPop = monotonePath(popCoords);
+        const dSer = monotonePath(serCoords);
+        const dArea = `${dDua} L ${px(64).toFixed(1)} ${y1.toFixed(1)} L ${px(0).toFixed(1)} ${y1.toFixed(1)} Z`;
+
+        html += `<path class="ev-area" d="${dArea}" fill="url(#ev-teal-grad)"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:180ms" d="${dSer}" fill="none" stroke="#94A3B8" stroke-width="1.9" stroke-linecap="round"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:120ms" d="${dPop}" fill="none" stroke="#C85A4A" stroke-width="2.3" stroke-linecap="round"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:60ms" d="${dTi}" fill="none" stroke="#C47B1E" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+        html += `<path class="ev-line" pathLength="1000" style="--ev-delay:0ms" d="${dDua}" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round"/>`;
+        html += `<path class="ev-flow" pathLength="1000" d="${dDua}" fill="none" stroke="#EDE9FE" stroke-width="2.2" stroke-linecap="round"/>`;
+
+        TIMRL_PTS.forEach((d, idx) => {
+          html += `<circle class="ev-dot" style="--dot-d:${220 + idx * 100}ms" cx="${px(d.r).toFixed(1)}" cy="${py(d.cost).toFixed(1)}" r="4.5" fill="#FFFFFF" stroke="#C47B1E" stroke-width="2.1"/>`;
+        });
+        POP_PTS.forEach((d, idx) => {
+          html += `<circle class="ev-dot" style="--dot-d:${260 + idx * 100}ms" cx="${px(d.r).toFixed(1)}" cy="${py(d.cost).toFixed(1)}" r="3.8" fill="#FFFFFF" stroke="#C85A4A" stroke-width="1.9"/>`;
+        });
+
+        html += `<text class="ev-lbl" x="${(px(60) - 8).toFixed(1)}" y="${(py(41.32) - 10).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" fill="#9A5E12" font-family="JetBrains Mono, monospace">${zh ? "$41.3 · TI/MRL (1.97× 费用, 0% SR)" : "$41.3 · TI/MRL (1.97× cost, 0% SR)"}</text>`;
+        html += `<text class="ev-lbl" x="${(px(60) + 4).toFixed(1)}" y="${(py(17.84) + 18).toFixed(1)}" text-anchor="end" font-size="10.8" font-weight="600" fill="#A94436" font-family="JetBrains Mono, monospace">$17.8 Pop-Evo (0% SR)</text>`;
+        html += `<text class="ev-lbl" x="${(px(40) + 6).toFixed(1)}" y="${(py(16.51) - 8).toFixed(1)}" text-anchor="start" font-size="10.5" fill="#64748B" font-family="JetBrains Mono, monospace">$16.5 Serial</text>`;
+
+        DUA_PTS.forEach((d, idx) => {
+          const cx = px(d.r), cy = py(d.cost);
+          const dotDelay = 200 + idx * 130;
+          if (d.r === 64) {
+            html += `<circle class="ev-dot" style="--dot-d:${dotDelay}ms" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="#EDE9FE" fill-opacity="0.7" stroke="#7C3AED" stroke-width="1.4"/>`;
+            html += `<circle class="ev-dot" style="--dot-d:${dotDelay}ms" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.8"/>`;
+            html += `<text class="ev-lbl" x="${(cx - 2).toFixed(1)}" y="${(cy - 14).toFixed(1)}" text-anchor="end" font-size="12.5" font-weight="700" fill="#5B21B6" font-family="JetBrains Mono, monospace">$21.0 (87.5% SR)</text>`;
+          } else {
+            html += `<circle class="ev-dot" style="--dot-d:${dotDelay}ms" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.6" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"/>`;
+          }
+          const note = zh ? d.tagZh : d.tagEn;
+          html += `<rect class="ev-hit" data-r="${d.r}" data-x="${cx.toFixed(1)}" data-tv="Cost $${d.cost.toFixed(2)} · SR ${d.sr.toFixed(1)}%" data-tl="DUA-Evo · ${d.r === 0 ? "v0 (0 rollouts)" : `@${d.r} rollouts`}" data-tc="#7C3AED" data-tn="${note}" x="${(cx - 38).toFixed(1)}" y="${y0}" width="76" height="${y1 - y0}" fill="transparent" style="cursor:crosshair"/>`;
         });
       }
 

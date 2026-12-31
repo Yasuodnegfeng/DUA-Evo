@@ -21,15 +21,15 @@
     "#hero-btn-code span": "代码 (Coming Soon)",
     "#hero-btn-cite span": "引用",
     "#foot-code": "代码：Coming Soon",
-    "#hero-authors": "周乐言<sup>1</sup>，王森<sup>1,†</sup>，朱立伟<sup>1</sup>，王鹏凯<sup>1</sup>，邓舒元<sup>2</sup>，王杰<sup>2</sup>，周三平<sup>1,‡</sup>",
-    "#hero-affil": "<span><sup>1</sup>西安交通大学 人工智能与机器人研究所</span><span><sup>2</sup>中国科学技术大学</span><span><sup>†</sup>项目负责人（Project leader）</span><span><sup>‡</sup>通讯作者</span>",
+    "#hero-authors": "周乐言<sup>1</sup>，王森<sup>1,†</sup>，朱立伟<sup>1</sup>，王鹏凯<sup>1</sup>，邓舒元<sup>2</sup>，王杰<sup>2</sup>，周三平<sup>1,*</sup>",
+    "#hero-affil": "<span><sup>1</sup>西安交通大学 人工智能与机器人研究所</span><span><sup>2</sup>中国科学技术大学</span><span><sup>†</sup>项目负责人（Project leader）</span><span><sup>*</sup>通讯作者</span>",
 
     // Permanent Academic Paper Header (Right Below Opening Video)
     "#ph-eyebrow": "DUA-Evo · 1 + 4 触觉多智能体 · 零权重更新",
     "#ph-sub": "当手部结构塑造多智能体组织与离线技能演化",
-    "#ph-authors": "<span>周乐言<sup>1</sup></span><span>王森<sup>1,†</sup></span><span>朱立伟<sup>1</sup></span><span>王鹏凯<sup>1</sup></span><span>邓舒元<sup>2</sup></span><span>王杰<sup>2</sup></span><span>周三平<sup>1,‡</sup></span>",
+    "#ph-authors": "<span>周乐言<sup>1</sup></span><span>王森<sup>1,†</sup></span><span>朱立伟<sup>1</sup></span><span>王鹏凯<sup>1</sup></span><span>邓舒元<sup>2</sup></span><span>王杰<sup>2</sup></span><span>周三平<sup>1,*</sup></span>",
     "#ph-affil": "<span><sup>1</sup>西安交通大学 人工智能与机器人研究所</span><span><sup>2</sup>中国科学技术大学</span>",
-    "#ph-notes": "<sup>†</sup>项目负责人（Project leader）&nbsp;·&nbsp;<sup>‡</sup>通讯作者",
+    "#ph-notes": "<sup>†</sup>项目负责人（Project leader）&nbsp;·&nbsp;<sup>*</sup>通讯作者",
     "#ph-btn-paper span": "论文 PDF",
     "#ph-btn-code span": "代码 (Coming Soon)",
     "#ph-btn-bib span": "引用",
@@ -75,7 +75,7 @@
     "#ek1": "单回合 token（−55.5%）",
     "#ek2": "单次抓取耗时（提速 2.4×）",
     "#ek3": "每 100k token 成功率效率",
-    "#figeff-cap": "Token 开销全面占优，站稳时延—成功率帕累托前沿。",
+    "#figeff-cap": "在全部 6 项受控消融中 Token 开销严格占优，并稳居时延—成功率帕累托前沿。",
 
     // 03 Offline Skill Evolution
     "#evo-sec-tag": "03 · 离线技能演化",
@@ -96,6 +96,7 @@
     "#evo-title": "离线技能自演化曲线",
     "[data-evmode='sr']": "全任务成功率 SR",
     "[data-evmode='lscr']": "阶段完成率 LSCR",
+    "[data-evmode='cost']": "演化 API 费用 ($)",
     "#evo-replay": "↻ 重播",
     "#teaser-txt": "查看完整公式、协议与消融细节？",
     "#teaser-link": "阅读完整论文 (PDF) ↗",
